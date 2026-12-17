@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Luck for a Beautiful Mind ♡</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════ 1. FOUNDATION ═══════════════ */
+:root{
+  --lav:#c9b6e4; --lav-deep:#a98fd6; --lav-soft:#ecf3fb; --lav-soft2:#e9def7;
+  --pink:#ffc6dd; --pink-deep:#ff9ec7; --pink-soft:#ffe9f3;
+  --cream:#fff8f1; --white:#fffdfd;
+  --ink:#5b4a6b; --ink-soft:#8d7ba3; --ink-faint:#b3a3c7;
+  --good:#5fae7b; --good-bg:#e3f4e8; --bad:#d76d87; --bad-bg:#ffe3ea;
+  --gold:#e9b84e;
+  --glass:rgba(255,255,255,.55);
+  --glass-border:rgba(255,255,255,.65);
+  --shadow:0 14px 44px rgba(170,140,215,.16);
+  --r:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Quicksand',sans-serif;
+  color:var(--ink);
+  background:linear-gradient(160deg,var(--cream) 0%,#f4ebfb 38%,var(--pink-soft) 72%,var(--cream) 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+button{font-family:'Poppins',sans-serif;cursor:pointer;border:none;background:none;color:inherit}
+img{max-width:100%}
+::selection{background:var(--pink);color:#fff}
+
+/* ═══════════════ 2. LOADER ═══════════════ */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  background:linear-gradient(160deg,var(--cream),var(--lav-soft2) 55%,var(--pink-soft));
+  transition:opacity .9s ease,visibility .9s;
+}
+#loader.done{opacity:0;visibility:hidden}
+.loader-hearts{display:flex;gap:14px}
+.loader-hearts span{font-size:26px;animation:bounceH 1.2s ease-in-out infinite}
+.loader-hearts span:nth-child(2){animation-delay:.15s;font-size:32px}
+.loader-hearts span:nth-child(3){animation-delay:.3s}
+.loader-hearts span:nth-child(4){animation-delay:.45s;font-size:32px}
+.loader-hearts span:nth-child(5){animation-delay:.6s}
+@keyframes bounceH{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.15)}}
+#loader p{font-family:'Playfair Display',serif;font-style:italic;font-size:1.15rem;color:var(--ink-soft);animation:pulseTxt 2.2s ease-in-out infinite}
+@keyframes pulseTxt{0%,100%{opacity:.75}50%{opacity:1}}
+
+/* ═══════════════ 3. FIXED CHROME ═══════════════ */
+#progressBar{position:fixed;top:0;left:0;height:4px;width:0;z-index:900;
+  background:linear-gradient(90deg,var(--pink-deep),var(--lav-deep));
+  border-radius:0 4px 4px 0;transition:width .15s linear}
+#musicBtn{
+  position:fixed;top:14px;right:14px;z-index:800;
+  width:52px;height:52px;border-radius:50%;
+  background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  transition:transform .3s;
+}
+#musicBtn:hover{transform:scale(1.08)}
+#musicBtn .note{font-size:1.25rem;filter:grayscale(1);opacity:.55;transition:.3s}
+#musicBtn.on .note{filter:none;opacity:1}
+#musicBtn .bars{display:flex;gap:2px;align-items:flex-end;height:12px}
+#musicBtn .bars i{width:3px;background:var(--pink-deep);border-radius:2px;height:4px;opacity:0;transition:.3s}
+#musicBtn.on .bars i{opacity:1;animation:eq 1s ease-in-out infinite}
+#musicBtn.on .bars i:nth-child(2){animation-delay:.2s}
+#musicBtn.on .bars i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:12px}}
+.music-tip{position:fixed;top:72px;right:10px;z-index:800;font-size:.62rem;color:var(--ink-faint);
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:3px 10px;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
+#toTop{
+  position:fixed;bottom:18px;right:18px;z-index:800;width:46px;height:46px;border-radius:50%;
+  background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  color:var(--ink-soft);font-size:1.15rem;
+  opacity:0;visibility:hidden;transform:translateY(14px);transition:.4s;
+}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop:hover{color:var(--pink-deep)}
+
+/* ═══════════════ 4. FLOATING DECOR ═══════════════ */
+#floaters{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.floater{position:absolute;bottom:-8vh;animation:floatUp linear infinite;will-change:transform}
+.floater i{display:block;font-style:normal;animation:sway ease-in-out infinite alternate}
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0}
+  8%{opacity:.9}
+  85%{opacity:.55}
+  100%{transform:translateY(-118vh);opacity:0}
+}
+@keyframes sway{from{transform:translateX(-14px) rotate(-9deg)}to{transform:translateX(14px) rotate(9deg)}}
+.click-spark{position:fixed;z-index:950;pointer-events:none;font-style:normal;
+  animation:sparkUp .95s ease-out forwards}
+@keyframes sparkUp{
+  0%{transform:translate(-50%,-50%) scale(.5);opacity:1}
+  100%{transform:translate(calc(-50% + var(--dx,0px)),-130%) scale(1.25) rotate(18deg);opacity:0}
+}
+
+/* ═══════════════ 5. SHARED LAYOUT ═══════════════ */
+main{position:relative;z-index:5}
+.wrap{width:min(1060px,92%);margin:0 auto}
+section{padding:72px 0}
+.glass{
+  background:var(--glass);backdrop-filter:blur(16px) saturate(1.25);
+  -webkit-backdrop-filter:blur(16px) saturate(1.25);
+  border:1px solid var(--glass-border);border-radius:var(--r);
+  box-shadow:var(--shadow);
+}
+.kicker{
+  display:inline-block;font-family:'Poppins',sans-serif;font-size:.72rem;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--pink-deep);
+  background:rgba(255,198,221,.22);border:1px solid rgba(255,158,199,.35);
+  padding:6px 16px;border-radius:20px;margin-bottom:14px;
+}
+.sec-title{font-size:clamp(1.7rem,4.6vw,2.5rem);color:var(--ink);font-weight:600;line-height:1.25}
+.sec-title em{color:var(--pink-deep)}
+.sec-sub{color:var(--ink-soft);max-width:620px;margin:12px auto 0;font-size:1rem}
+.center{text-align:center}
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--pink-deep);margin:26px 0;font-size:1rem}
+.divider::before,.divider::after{content:"";height:1px;width:min(120px,26vw);background:linear-gradient(90deg,transparent,var(--pink-deep));opacity:.5}
+.divider::after{background:linear-gradient(90deg,var(--pink-deep),transparent)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--pink-deep) 0%,var(--lav-deep) 100%);
+  color:#fff;font-family:'Poppins',sans-serif;font-weight:500;font-size:.98rem;
+  padding:15px 34px;border-radius:40px;letter-spacing:.02em;
+  box-shadow:0 12px 30px rgba(255,158,199,.4);
+  transition:transform .3s,box-shadow .3s;
+}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 40px rgba(255,158,199,.5)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--white);color:var(--ink-soft);box-shadow:var(--shadow);border:1px solid var(--glass-border)}
+.btn.ghost:hover{color:var(--pink-deep)}
+
+/* ═══════════════ 6. HERO ═══════════════ */
+#hero{min-height:100svh;display:flex;align-items:center;padding:90px 0 60px;position:relative}
+.hero-inner{max-width:640px;margin:0 auto;text-align:center;position:relative}
+.hero-badge{font-family:'Poppins',sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-soft);background:var(--glass);border:1px solid var(--glass-border);
+  padding:8px 18px;border-radius:30px;display:inline-block;margin-bottom:22px;box-shadow:var(--shadow);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hero-title{
+  font-size:clamp(2.1rem,7vw,3.4rem);font-weight:600;color:var(--ink);line-height:1.22;margin-bottom:6px;
+  text-shadow:0 2px 0 #fff;
+}
+.hero-title .bow{display:inline-block;animation:bowWave 2.6s ease-in-out infinite;transform-origin:70% 70%}
+@keyframes bowWave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg) scale(1.1)}}
+.hero-date{font-family:'Playfair Display',serif;font-style:italic;color:var(--pink-deep);font-size:1.05rem;margin-bottom:22px}
+.hero-msg{
+  font-size:1.02rem;color:var(--ink-soft);padding:26px 28px;margin:0 0 30px;text-align:left;
+}
+.hero-msg strong{color:var(--ink)}
+.scroll-hint{margin-top:38px;color:var(--ink-faint);font-size:.8rem;font-family:'Poppins',sans-serif;letter-spacing:.12em}
+.scroll-hint span{display:inline-block;animation:hintDown 1.8s ease-in-out infinite}
+@keyframes hintDown{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(7px);opacity:1}}
+
+/* ═══════════════ 7. MESSAGE ═══════════════ */
+.msg-card{padding:clamp(28px,5vw,54px)}
+.msg-card p{margin-bottom:18px;font-size:1.03rem;color:#6d5c80}
+.msg-card p:first-of-type::first-letter{
+  font-family:'Playfair Display',serif;font-size:3.1rem;float:left;line-height:.9;
+  padding:6px 12px 0 0;color:var(--pink-deep);font-weight:600;
+}
+.msg-card .sign{font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem;color:var(--pink-deep);text-align:right;margin-top:8px}
+
+/* ═══════════════ 8. REVISION CHAPTERS ═══════════════ */
+.rev-note{
+  font-size:.85rem;color:var(--ink-soft);max-width:700px;margin:18px auto 0;
+  padding:14px 20px;border-radius:18px;text-align:left;
+  background:rgba(255,255,255,.45);border:1px dashed rgba(169,143,214,.4);
+}
+.rev-note b{color:var(--pink-deep)}
+#chapters{display:flex;flex-direction:column;gap:20px;margin-top:44px}
+.chapter-card{overflow:hidden;transition:box-shadow .3s}
+.chapter-card:hover{box-shadow:0 18px 54px rgba(170,140,215,.24)}
+.chapter-head{
+  width:100%;display:flex;align-items:center;gap:16px;padding:20px 22px;text-align:left;
+}
+.ch-num{
+  flex:0 0 auto;width:52px;height:52px;border-radius:18px;
+  background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));
+  color:#fff;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(255,158,199,.35);
+}
+.chapter-head h3{font-size:1.18rem;font-weight:600;color:var(--ink)}
+.ch-sub{font-size:.78rem;color:var(--ink-faint);font-family:'Poppins',sans-serif;margin-top:2px}
+.ch-meta{margin-left:auto;display:flex;align-items:center;gap:12px}
+.weight{font-size:.66rem;font-family:'Poppins',sans-serif;letter-spacing:.06em;color:var(--lav-deep);
+  background:rgba(201,182,228,.25);border:1px solid rgba(169,143,214,.35);padding:4px 10px;border-radius:14px;white-space:nowrap}
+.chev{color:var(--pink-deep);font-size:1rem;transition:transform .4s}
+.chapter-card.open .chev{transform:rotate(180deg)}
+.chapter-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.4,0,.2,1)}
+.chapter-card.open .chapter-body{grid-template-rows:1fr}
+.chapter-body>div{overflow:hidden}
+.body-pad{padding:4px 22px 26px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{
+  font-family:'Poppins',sans-serif;font-size:.78rem;padding:8px 18px;border-radius:30px;
+  background:rgba(255,255,255,.6);border:1px solid rgba(201,182,228,.4);color:var(--ink-soft);
+  transition:.3s;
+}
+.tab:hover{color:var(--pink-deep)}
+.tab.active{background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(255,158,199,.35)}
+.tab-panel{display:none;animation:fadeUp .45s ease}
+.tab-panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sq,.lq,.mcq{padding:16px 0;border-bottom:1px dashed rgba(179,163,199,.35)}
+.sq:last-child,.lq:last-child,.mcq:last-child{border-bottom:none}
+.sq .q,.lq .q,.mcq-q{font-weight:700;font-family:'Quicksand',sans-serif;color:var(--ink);font-size:.97rem;margin-bottom:7px}
+.sq .a,.lq .a{font-size:.92rem;color:#6d5c80}
+.lq .a ul{margin:8px 0 8px 20px}
+.lq .a li{margin-bottom:6px}
+.lq .a strong{color:var(--lav-deep)}
+pre.code{
+  background:#f3edfb;border:1px solid rgba(169,143,214,.3);border-radius:14px;
+  padding:14px 16px;margin:10px 0;font-family:'Poppins',monospace,ui-monospace,Menlo,Consolas;
+  font-size:.8rem;line-height:1.6;color:#5d4a7d;overflow-x:auto;white-space:pre;
+}
+.mcq-opts{list-style:none;margin:8px 0}
+.mcq-opts li{
+  font-size:.9rem;color:#6d5c80;padding:7px 14px;margin-bottom:6px;border-radius:12px;
+  background:rgba(255,255,255,.55);border:1px solid rgba(201,182,228,.25);
+}
+.mcq-opts li span{font-family:'Poppins',sans-serif;font-weight:600;color:var(--ink-faint);margin-right:6px}
+.mcq-opts li.correct{background:var(--good-bg);border-color:rgba(95,174,123,.4);color:#3e7a55}
+.mcq-opts li.correct span{color:var(--good)}
+.tick{color:var(--good)}
+.mcq-why{font-size:.8rem;color:var(--ink-faint);font-style:italic}
+.terms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding-top:6px}
+.term{background:rgba(255,255,255,.55);border:1px solid rgba(201,182,228,.3);border-radius:14px;padding:12px 14px}
+.term b{color:var(--pink-deep);font-size:.85rem;display:block;margin-bottom:3px;font-family:'Poppins',sans-serif;font-weight:500}
+.term span{font-size:.82rem;color:#6d5c80}
+.ch-tip{
+  margin-top:16px;font-size:.82rem;color:var(--lav-deep);background:rgba(201,182,228,.16);
+  border:1px solid rgba(169,143,214,.3);border-radius:14px;padding:11px 16px;
+}
+.mcq-hint{font-size:.72rem;color:var(--ink-faint);margin-top:2px;font-style:italic}
+
+/* ═══════════════ 9. QUIZ ═══════════════ */
+.quiz-card{max-width:720px;margin:0 auto;padding:clamp(24px,4.5vw,42px);position:relative}
+.q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.q-count{font-family:'Poppins',sans-serif;font-size:.78rem;letter-spacing:.08em;color:var(--ink-soft)}
+.q-score{font-family:'Poppins',sans-serif;font-size:.82rem;color:var(--pink-deep);background:rgba(255,198,221,.25);
+  border:1px solid rgba(255,158,199,.4);padding:5px 14px;border-radius:20px;transition:transform .3s}
+.q-score.pop{transform:scale(1.18)}
+.q-track{height:10px;background:rgba(201,182,228,.3);border-radius:10px;overflow:hidden;margin-bottom:26px}
+.q-fill{height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--pink-deep),var(--lav-deep));transition:width .5s ease}
+.q-text{font-size:1.15rem;font-weight:700;color:var(--ink);margin-bottom:20px;font-family:'Quicksand',sans-serif}
+.q-opts{display:grid;gap:10px}
+.q-opt{
+  text-align:left;font-family:'Quicksand',sans-serif;font-weight:600;font-size:.95rem;
+  padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.65);
+  border:1.5px solid rgba(201,182,228,.4);color:var(--ink);transition:.25s;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.q-opt span{font-family:'Poppins',sans-serif;font-weight:600;color:var(--ink-faint)}
+.q-opt:hover:not(:disabled){border-color:var(--pink-deep);transform:translateX(4px);background:#fff}
+.q-opt:disabled{cursor:default;opacity:.85}
+.q-opt.right{background:var(--good-bg);border-color:var(--good);color:#3e7a55}
+.q-opt.right span{color:var(--good)}
+.q-opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.q-why{margin-top:16px;font-size:.86rem;color:var(--lav-deep);background:rgba(201,182,228,.14);
+  border-radius:14px;padding:12px 16px;display:none}
+.q-why.show{display:block;animation:fadeUp .4s ease}
+.q-actions{margin-top:22px;display:flex;justify-content:flex-end}
+#qNext{display:none}
+#qNext.show{display:inline-flex;animation:fadeUp .35s ease}
+.q-final{text-align:center;display:none}
+.q-final.show{display:block;animation:fadeUp .5s ease}
+.q-final .big{font-size:3.2rem;animation:bounceH 1.6s ease-in-out infinite;display:inline-block}
+.q-final h3{font-size:1.5rem;color:var(--ink);margin:10px 0 8px}
+.q-final .score-line{font-family:'Poppins',sans-serif;color:var(--pink-deep);font-weight:600;margin-bottom:12px}
+.q-final p{color:var(--ink-soft);font-size:.95rem;max-width:480px;margin:0 auto 22px}
+.q-final .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.q-start{text-align:center}
+.q-start p{color:var(--ink-soft);max-width:480px;margin:14px auto 26px;font-size:.95rem}
+
+/* ═══════════════ 10. FLIP CARDS ═══════════════ */
+.flip-tools{display:flex;justify-content:center;margin:26px 0 6px}
+#flipMount{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px;margin-top:18px}
+.flip{perspective:900px;height:170px;cursor:pointer;outline:none}
+.flip:focus-visible .flip-inner{box-shadow:0 0 0 3px var(--pink-deep)}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:16px;text-align:center;gap:8px;
+}
+.face.front{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);box-shadow:var(--shadow)}
+.face.front .em{font-size:1.7rem}
+.face.front b{font-family:'Poppins',sans-serif;font-weight:500;font-size:.86rem;color:var(--ink)}
+.face.front small{font-size:.62rem;color:var(--ink-faint);letter-spacing:.1em;text-transform:uppercase}
+.face.back{background:linear-gradient(150deg,#ffeef6,#efe6fb);transform:rotateY(180deg);
+  border:1px solid rgba(255,158,199,.4);font-size:.78rem;color:#6d5c80;line-height:1.55;justify-content:flex-start;overflow:auto}
+.face.back b{color:var(--pink-deep);font-size:.82rem}
+
+/* ═══════════════ 11. ENVELOPE ═══════════════ */
+.env-scene{display:flex;flex-direction:column;align-items:center;margin-top:40px;perspective:1200px}
+.envelope{position:relative;width:min(360px,88vw);height:240px;cursor:pointer;transition:opacity .6s,transform .6s;transform-style:preserve-3d}
+.envelope.dim{opacity:.25;pointer-events:none;transform:scale(.94)}
+.env-back{position:absolute;inset:0;background:linear-gradient(160deg,#ecd9f8,#fbdce9);border-radius:16px;
+  box-shadow:0 24px 60px rgba(170,140,215,.35);z-index:1}
+.env-letter{position:absolute;left:6%;right:6%;top:9%;height:78%;background:#fffdf6;border-radius:10px;z-index:2;
+  box-shadow:0 -8px 22px rgba(120,90,160,.14);display:flex;align-items:center;justify-content:center;
+  transition:transform .9s cubic-bezier(.34,1.4,.5,1) .25s}
+.env-letter::after{content:"for you ♡";font-family:'Playfair Display',serif;font-style:italic;color:#c79ed8;font-size:1.05rem}
+.envelope.is-open .env-letter{transform:translateY(-58%)}
+.env-front{position:absolute;inset:0;z-index:3;border-radius:16px;
+  background:linear-gradient(180deg,#fde6f1,#f6e6fb);
+  clip-path:polygon(0 38%,50% 66%,100% 38%,100% 100%,0 100%);}
+.env-flap{position:absolute;inset:0;z-index:4;transform-origin:top center;transition:transform .8s cubic-bezier(.5,0,.3,1);
+  background:linear-gradient(180deg,#f3d9f0,#e8c8ef);
+  clip-path:polygon(0 0,100% 0,50% 64%);border-radius:16px 16px 0 0;
+  box-shadow:0 6px 14px rgba(120,90,160,.12)}
+.envelope.is-open .env-flap{transform:rotateX(180deg)}
+.env-seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:6;
+  width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));
+  color:#fff;font-size:1.3rem;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 20px rgba(255,158,199,.5);transition:.5s;animation:sealPulse 2.4s ease-in-out infinite}
+@keyframes sealPulse{0%,100%{box-shadow:0 8px 20px rgba(255,158,199,.5)}50%{box-shadow:0 8px 30px rgba(255,158,199,.85)}}
+.envelope.is-open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(40deg)}
+.env-hint{margin-top:22px;color:var(--ink-faint);font-size:.82rem;font-family:'Poppins',sans-serif;letter-spacing:.06em;transition:opacity .4s}
+.env-hint.hide{opacity:0;height:0;overflow:hidden}
+.lucky-letter{
+  max-width:560px;width:100%;margin-top:26px;padding:clamp(26px,5vw,46px);
+  background:repeating-linear-gradient(#fffdf8,#fffdf8 30px,#fbe3ef 31px);
+  border:1px solid rgba(255,158,199,.45);border-radius:20px;
+  box-shadow:0 20px 50px rgba(170,140,215,.25);
+  opacity:0;visibility:hidden;transform:translateY(24px) scale(.94);transition:.7s ease;
+}
+.lucky-letter.show{opacity:1;visibility:visible;transform:none}
+.lucky-letter h3{font-style:italic;font-size:1.35rem;color:var(--pink-deep);margin-bottom:16px;text-align:center}
+.lucky-letter p{font-size:.98rem;color:#6d5c80;margin-bottom:14px}
+.lucky-letter .end{font-family:'Playfair Display',serif;font-style:italic;font-size:1.15rem;color:var(--pink-deep);text-align:right;margin-top:6px}
+.lucky-letter .seal-again{display:block;margin:20px auto 0;font-size:.78rem;color:var(--ink-faint);text-decoration:underline}
+.lucky-letter .seal-again:hover{color:var(--pink-deep)}
+.burst{position:absolute;font-style:normal;pointer-events:none;z-index:50;animation:pop 1.25s ease-out forwards}
+@keyframes pop{
+  0%{transform:translate(-50%,-50%) scale(.4);opacity:1}
+  70%{opacity:1}
+  100%{transform:translate(calc(-50% + var(--tx,0px)),calc(-50% + var(--ty,-90px))) scale(1.3);opacity:0}
+}
+
+/* ═══════════════ 12. LETTER FORM ═══════════════ */
+.form-card{
+  max-width:640px;margin:0 auto;padding:clamp(28px,5vw,50px);
+  background:linear-gradient(150deg,rgba(255,238,246,.8),rgba(240,230,252,.8));
+  border:1px solid rgba(255,158,199,.45);
+}
+.form-card h2{font-size:clamp(1.45rem,4.4vw,2rem);color:var(--ink);text-align:center;line-height:1.3}
+.form-card .subtitle{font-size:.92rem;color:var(--ink-soft);text-align:center;max-width:480px;margin:14px auto 30px}
+.field{margin-bottom:18px}
+.field label{display:block;font-family:'Poppins',sans-serif;font-size:.76rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--lav-deep);margin-bottom:8px;font-weight:500}
+.field input[type="text"],.field select,.field textarea{
+  width:100%;font-family:'Quicksand',sans-serif;font-size:.95rem;color:var(--ink);
+  background:rgba(255,255,255,.75);border:1.5px solid rgba(201,182,228,.45);border-radius:16px;
+  padding:14px 18px;outline:none;transition:.3s;appearance:none;
+}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a98fd6' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 18px center}
+.field textarea{min-height:170px;resize:vertical;line-height:1.8}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--pink-deep);background:#fff;box-shadow:0 0 0 4px rgba(255,158,199,.18)}
+.field ::placeholder{color:var(--ink-faint);font-style:italic}
+.form-row{display:grid;grid-template-columns:1fr;gap:0}
+.form-error{
+  display:none;background:var(--bad-bg);border:1px solid rgba(215,109,135,.45);color:#a8485f;
+  font-size:.88rem;padding:14px 18px;border-radius:16px;margin-bottom:18px;animation:fadeUp .4s ease;
+}
+.form-error.show{display:block}
+.form-error b{display:block;margin-bottom:3px}
+.form-foot{text-align:center;margin-top:16px;font-size:.78rem;color:var(--ink-faint)}
+#sendBtn{width:100%;justify-content:center;font-size:1.02rem}
+#sendBtn:disabled{opacity:.65;cursor:wait;transform:none}
+
+/* ═══════════════ 13. SUCCESS OVERLAY ═══════════════ */
+#successOverlay{
+  position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(91,74,107,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;transition:.5s;
+}
+#successOverlay.show{opacity:1;visibility:visible}
+.success-card{
+  max-width:420px;width:100%;text-align:center;padding:44px 34px;position:relative;overflow:hidden;
+  transform:translateY(26px) scale(.92);transition:.5s cubic-bezier(.34,1.5,.5,1);
+}
+#successOverlay.show .success-card{transform:none}
+.check-svg{width:84px;height:84px;margin:0 auto 18px}
+.check-svg circle{fill:none;stroke:var(--good);stroke-width:3;stroke-dasharray:166;stroke-dashoffset:166}
+.check-svg path{fill:none;stroke:var(--good);stroke-width:4;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60}
+#successOverlay.show .check-svg circle{animation:draw 1s ease forwards .2s}
+#successOverlay.show .check-svg path{animation:draw .6s ease forwards .9s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.success-card h3{font-size:1.45rem;color:var(--ink);margin-bottom:10px}
+.success-card p{font-size:.92rem;color:var(--ink-soft);margin-bottom:24px}
+.success-hearts{position:absolute;inset:0;pointer-events:none}
+.success-hearts span{position:absolute;bottom:-20px;font-size:1.1rem;animation:floatUp linear infinite;opacity:.7}
+
+/* ═══════════════ 14. CLOSING + FOOTER ═══════════════ */
+.closing p{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.05rem,3vw,1.3rem);
+  color:var(--ink-soft);max-width:640px;margin:0 auto 18px;line-height:2}
+.closing .final-line{color:var(--pink-deep);font-size:clamp(1.3rem,4vw,1.7rem);font-weight:600;margin-top:10px}
+footer{padding:34px 0 44px;text-align:center}
+footer p{font-size:.82rem;color:var(--ink-faint);font-family:'Poppins',sans-serif}
+footer .heart{color:var(--pink-deep);display:inline-block;animation:pulseTxt 1.6s ease-in-out infinite}
+
+/* ═══════════════ 15. RESPONSIVE ═══════════════ */
+@media (min-width:640px){
+  .form-row{grid-template-columns:1fr 1fr;gap:16px}
+  .chapter-head{padding:22px 26px}
+  .body-pad{padding:4px 26px 30px}
+  #flipMount{grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:16px}
+}
+@media (min-width:960px){
+  section{padding:90px 0}
+  #flipMount{grid-template-columns:repeat(5,1fr)}
+  .face.back{font-size:.76rem}
+  .env-letter::after{font-size:1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" role="status" aria-label="Loading">
+  <div class="loader-hearts"><span>🌸</span><span>♡</span><span>✨</span><span>♡</span><span>🦋</span></div>
+  <p>Preparing a little surprise for you...</p>
+</div>
+
+<div id="progressBar"></div>
+
+<button id="musicBtn" aria-pressed="false" aria-label="Toggle soft music" title="Soft music (off by default)">
+  <span class="note">♪</span>
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+<div class="music-tip">soft music ♡ off</div>
+
+<button id="toTop" aria-label="Back to top">♡</button>
+
+<div id="floaters" aria-hidden="true"></div>
+
+<main>
+
+  <!-- ═══════ WELCOME ═══════ -->
+  <section id="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="hero-badge">HSSC-II · Computer Science · Send-up</div>
+        <h1 class="hero-title">Hey, Miss Computer Scientist! <span class="bow">🎀</span></h1>
+        <p class="hero-date">December 18, 2026 — tomorrow is your day ♡</p>
+        <div class="hero-msg glass">
+          Tomorrow is your day. I know you might be nervous, but before you open your books again,
+          <strong>someone wanted to remind you how capable you are.</strong>
+        </div>
+        <button class="btn" id="openSurprise">Open Your Little Surprise ♡</button>
+        <div class="scroll-hint"><span>scroll gently ↓</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ PERSONAL MESSAGE ═══════ -->
+  <section id="message">
+    <div class="wrap center">
+      <span class="kicker reveal">for your heart ♡</span>
+      <h2 class="sec-title reveal">A Little Note, <em>Just for You</em></h2>
+      <div class="divider reveal">♡</div>
+      <div class="msg-card glass reveal" style="text-align:left">
+        <p>I know tomorrow is your Computer Science send-up, and maybe your mind is full of definitions, algorithms, questions and a little bit of exam tension.</p>
+        <p>But please remember, you're much more capable than you sometimes think. Don't let a difficult question make you doubt yourself. Take a deep breath, read carefully and trust the effort you've put in.</p>
+        <p>I hope every question you see tomorrow feels familiar, every answer comes to your mind at the right moment, and you leave that examination hall smiling.</p>
+        <p>And please, don't forget to sleep properly. Your brain deserves some rest too.</p>
+        <p>Best of luck, beautiful! You've got this. ♡</p>
+        <p class="sign">— someone who believes in you 🌷</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ REVISION ═══════ -->
+  <section id="revision">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker reveal">for your beautiful brain ♡</span>
+        <h2 class="sec-title reveal">HSSC-II Revision, <em>Made Gentle</em></h2>
+        <p class="sec-sub reveal">Eight chapter cards with short questions, long questions, MCQs, key terms and easy examples. Tap a chapter to open it, then pick a tab.</p>
+        <div class="rev-note reveal">
+          <b>Little honesty note:</b> these notes follow the <b>National Curriculum of Pakistan (2022–23)</b> and the
+          <b>official FBISE model-paper pattern</b> — Section A (MCQs · 15 marks) → Section B (short questions · 24 marks) → Section C (long questions · 36 marks).
+          The weight badges show the approximate paper share of each chapter. They highlight high-priority topics, but <b>nothing here is guaranteed to appear</b> — so give every chapter a soft, kind read too ♡
+        </div>
+      </div>
+      <div id="chapters"></div>
+    </div>
+  </section>
+
+  <!-- ═══════ QUIZ ═══════ -->
+  <section id="quiz">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker reveal">play a little ♡</span>
+        <h2 class="sec-title reveal">Mini Practice Test — <em>15 Questions</em></h2>
+        <p class="sec-sub reveal">Same flavour as the FBISE model paper's MCQ section. One question at a time, instant feedback, zero pressure.</p>
+      </div>
+      <div class="quiz-card glass reveal" style="margin-top:40px">
+        <!-- start -->
+        <div class="q-start" id="qStart">
+          <div style="font-size:2.6rem">🌷</div>
+          <h3 class="serif" style="font-size:1.4rem;margin-top:8px">Ready for a gentle warm-up?</h3>
+          <p>No marks, no stress — just a soft check of your brilliant memory. Wrong answers are welcome here; they're just little reminders before the real day.</p>
+          <button class="btn" id="qStartBtn">Begin the Quiz ♡</button>
+        </div>
+        <!-- running -->
+        <div id="qRun" style="display:none">
+          <div class="q-top">
+            <span class="q-count" id="qCount">Question 1 of 15</span>
+            <span class="q-score" id="qScore">Score: 0 ♡</span>
+          </div>
+          <div class="q-track"><div class="q-fill" id="qFill"></div></div>
+          <p class="q-text" id="qText"></p>
+          <div class="q-opts" id="qOpts"></div>
+          <p class="q-why" id="qWhy"></p>
+          <div class="q-actions"><button class="btn" id="qNext">Next ♡</button></div>
+        </div>
+        <!-- final -->
+        <div class="q-final" id="qFinal"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ QUICK REVISION ═══════ -->
+  <section id="quickrev">
+    <div class="wrap">
+      <div class="center">
+        <span class="kicker reveal">last minute ♡</span>
+        <h2 class="sec-title reveal">Quick Revision — <em>Tap to Flip</em></h2>
+        <p class="sec-sub reveal">Tiny definition cards for the final skim before bed. Tap a card to reveal its meaning ♡</p>
+      </div>
+      <div class="flip-tools reveal"><button class="btn ghost" id="shuffleBtn">✨ Shuffle the cards</button></div>
+      <div id="flipMount"></div>
+    </div>
+  </section>
+
+  <!-- ═══════ GOOD LUCK ENVELOPE ═══════ -->
+  <section id="luck">
+    <div class="wrap center">
+      <span class="kicker reveal">one more thing ♡</span>
+      <h2 class="sec-title reveal">A Sealed Little <em>Good Luck</em></h2>
+      <div class="env-scene reveal" style="position:relative">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the good luck envelope">
+          <div class="env-back"></div>
+          <div class="env-letter"></div>
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <div class="env-seal">♡</div>
+        </div>
+        <p class="env-hint" id="envHint">tap the envelope to open it ♡</p>
+        <div class="lucky-letter" id="luckyLetter">
+          <h3>One last thing before tomorrow...</h3>
+          <p>Marks are important, but they never define your intelligence or your worth. I hope you walk into that examination hall with confidence and walk out with peace.</p>
+          <p>May Allah make everything easy for you, bless your efforts and give you the result that makes you smile.</p>
+          <p class="end">You've got this, Miss! 🌷</p>
+          <button class="seal-again" id="sealAgain">seal it back and keep the luck with you ♡</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ LETTER FORM ═══════ -->
+  <section id="letter">
+    <div class="wrap">
+      <div class="form-card glass reveal">
+        <h2>Anything Your Beautiful Hands Can Type For Me... 💌</h2>
+        <p class="subtitle">Before you leave, there's just one little thing I'd love to ask. You can write absolutely anything here. A complaint, a thank-you, a random thought, a question, a joke, or even just a little hello. I'll be happy to read whatever comes from you.</p>
+
+        <form id="messageForm" method="POST" action="https://formspree.io/f/mdezdrwd">
+          <input type="hidden" name="_subject" value="A Little Message From Her 💌">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+
+          <div class="form-row">
+            <div class="field">
+              <label for="fName">Your name <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+              <input type="text" id="fName" name="name" placeholder="You can stay a sweet mystery ♡" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="fDay">How was your day?</label>
+              <select id="fDay" name="how_was_your_day">
+                <option value="Still deciding — surprise you later ♡">Still deciding — surprise you later ♡</option>
+                <option value="🌸 It was lovely">🌸 It was lovely</option>
+                <option value="☁️ It was just okay">☁️ It was just okay</option>
+                <option value="🌧️ A little heavy today">🌧️ A little heavy today</option>
+                <option value="📚 Full of revision and chai">📚 Full of revision and chai</option>
+                <option value="✨ I'll tell you in the letter">✨ I'll tell you in the letter</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fMessage">Your little message</label>
+            <textarea id="fMessage" name="message" required placeholder="Let your beautiful hands type whatever they wish... ♡"></textarea>
+          </div>
+
+          <div class="form-error" id="formError" role="alert">
+            <b>Hmm, the little dove couldn't fly just now 🕊️</b>
+            Your message is still safe in the box below — nothing was lost. Please check your connection and try sending again ♡
+          </div>
+
+          <button type="submit" class="btn" id="sendBtn">Send Your Little Message 💗</button>
+          <p class="form-foot">your words fly straight to me — no one else, promised ♡</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ CLOSING ═══════ -->
+  <section id="closing" class="closing">
+    <div class="wrap center">
+      <div class="divider reveal">♡</div>
+      <p class="reveal">Now go, beautiful girl. Your books are waiting, and tomorrow is waiting for you too.</p>
+      <p class="reveal">Study well, believe in yourself, make dua, and get some sleep.</p>
+      <p class="reveal">Someone is genuinely wishing the very best for you.</p>
+      <p class="final-line reveal">Good luck, Miss Computer Scientist! ♡</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made with a little care, lots of good wishes and a thousand sparkles <span class="heart">♡</span></p>
+  </footer>
+
+</main>
+
+<!-- SUCCESS OVERLAY -->
+<div id="successOverlay" role="dialog" aria-modal="true" aria-label="Message sent">
+  <div class="success-card glass">
+    <div class="success-hearts" id="successHearts"></div>
+    <svg class="check-svg" viewBox="0 0 60 60" aria-hidden="true">
+      <circle cx="30" cy="30" r="26"/>
+      <path d="M18 31 l8 8 l16 -17"/>
+    </svg>
+    <h3 class="serif">Your little message flew to me safely ♡</h3>
+    <p>Thank you for writing. Reading your words just became the softest, best part of my day. Now go be the genius you already are 🌷</p>
+    <button class="btn" id="successClose">Keep the luck with you ♡</button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════ DATA: CHAPTERS ═══════════════════════════ */
+const CHAPTERS = [
+{
+  num:1, title:"Computer Systems", icon:"🖥️", weight:4,
+  sub:"HCI · Usability · Accessibility · Security & Ethics",
+  shorts:[
+    {q:"What is Human–Computer Interaction (HCI)?", a:"HCI is the study and design of how people (users) interact with computers and digital systems. It combines computer science, psychology and design to make interfaces easy, efficient and pleasant to use — like the layout of a mobile app."},
+    {q:"Define usability and list its main qualities.", a:"Usability means how easily and effectively a user can achieve their goals with a system. Its main qualities: effectiveness, efficiency, learnability, memorability, low error rate and satisfaction."},
+    {q:"What is accessibility?", a:"Designing systems so everyone can use them, including people with disabilities — e.g., screen readers for the blind, captions for the deaf, high-contrast themes, keyboard navigation and text-to-speech."},
+    {q:"What is usability testing?", a:"Evaluating an interface by observing real users performing realistic tasks, noting where they get confused or stuck, and then improving the design using their feedback."},
+    {q:"Why can security and usability conflict? Give an example.", a:"Stronger security usually adds extra steps. Example: very long, complex passwords are safer but hard to remember, so users write them down — which weakens security. Good design balances both, e.g., fingerprint login is strong AND easy."},
+    {q:"Define cybersecurity.", a:"Cybersecurity is the protection of computers, networks, programs and data from unauthorized access, attacks, damage or theft."},
+    {q:"What does privacy mean in computing?", a:"Privacy is the user's right to control how their personal information is collected, stored, shared and used by apps and organizations."},
+    {q:"What are digital ethics?", a:"Moral principles for responsible use of technology — respecting others' data and work (no plagiarism, no piracy), avoiding cyberbullying, not spreading fake news, and being honest online."}
+  ],
+  longs:[
+    {q:"Explain HCI and the principles of a good user interface.", a:`<strong>Definition:</strong> HCI studies how humans interact with computers and how to design interfaces that make this interaction smooth.<br>
+    <strong>Principles of good interface design:</strong>
+    <ul><li><strong>Visibility</strong> — important options are easy to see (a clear “Submit” button).</li>
+    <li><strong>Feedback</strong> — the system responds to actions (progress bar, “✓ Sent”).</li>
+    <li><strong>Consistency</strong> — the same action looks and behaves the same everywhere.</li>
+    <li><strong>Affordance</strong> — controls look the way they behave (a button looks pressable).</li>
+    <li><strong>Simplicity</strong> — uncluttered screens with only what is needed.</li>
+    <li><strong>Error tolerance</strong> — undo options and confirmation dialogs.</li></ul>
+    <strong>Example:</strong> in a good exam portal, the “Submit Paper” button is visible, asks “Are you sure?”, and then shows “Submitted ✓” — visibility, error tolerance and feedback working together.<br>
+    <strong>Conclusion:</strong> good HCI reduces user errors, saves time and makes technology enjoyable.`},
+    {q:"Describe the steps of usability testing.", a:`<ul><li><strong>1. Define goals & tasks</strong> — e.g., “Find yesterday's lecture slides”.</li>
+    <li><strong>2. Select representative users</strong> — the real audience (students, teachers…).</li>
+    <li><strong>3. Observe users performing tasks</strong> — ask them to think aloud; record hesitation and mistakes.</li>
+    <li><strong>4. Measure</strong> — time taken, number of errors, satisfaction rating.</li>
+    <li><strong>5. Analyze</strong> — identify the design problems that caused confusion.</li>
+    <li><strong>6. Redesign & retest</strong> — usability testing repeats in cycles until the interface feels natural.</li></ul>`},
+    {q:"Discuss the trade-off between security and usability with examples.", a:`<strong>The conflict:</strong> stronger protection often means more friction for the user.<br>
+    <strong>Examples:</strong>
+    <ul><li>Complex password rules are safer but hard to remember → users reuse weak passwords.</li>
+    <li>Two-factor authentication adds one extra step but blocks most account takeovers.</li>
+    <li>CAPTCHAs stop bots but annoy real humans.</li>
+    <li>Auto-logout protects data but interrupts work.</li></ul>
+    <strong>Balancing both:</strong> risk-based security (extra checks only for sensitive actions like payments), biometric login (secure + effortless), password managers, and clear account-recovery options.<br>
+    <strong>Conclusion:</strong> aim for “secure enough and still friendly”, not maximum security at any cost.`},
+    {q:"Explain cybersecurity, privacy and ethics with everyday examples.", a:`<strong>Cybersecurity:</strong> defending against threats like phishing, viruses and hacking using updates, backups, antivirus and strong passwords — e.g., updating your phone so a known flaw is patched.<br>
+    <strong>Privacy:</strong> controlling what data you give away — e.g., questioning why a torch app wants your contacts, and limiting what you post publicly.<br>
+    <strong>Ethics:</strong> honest behaviour online — citing sources instead of copying, not sharing others' photos without permission, and reporting (not resharing) fake news.<br>
+    <strong>Conclusion:</strong> technology works best when protection, privacy and honesty go hand in hand.`}
+  ],
+  mcqs:[
+    {q:"HCI mainly studies:", o:["the interaction between humans and computers","hardware manufacturing","internet speeds","programming compilers"], c:0, why:"HCI = Human–Computer Interaction."},
+    {q:"Which of these is NOT a quality of usability?", o:["Learnability","Efficiency","Satisfaction","Bandwidth"], c:3, why:"Bandwidth is a network property, not a usability quality."},
+    {q:"Adding captions to videos is an example of:", o:["usability testing","accessibility","cryptography","data mining"], c:1, why:"Captions make content usable for deaf users — accessibility."},
+    {q:"Observing real users perform tasks to evaluate a design is called:", o:["unit testing","usability testing","penetration testing","debugging"], c:1, why:"That is exactly what usability testing means."},
+    {q:"A fingerprint login that is both safe and easy mainly improves:", o:["the security–usability balance","the CPU speed","the screen resolution","the network bandwidth"], c:0, why:"It strengthens security without hurting usability."}
+  ],
+  terms:[
+    {t:"HCI", d:"Study and design of how humans interact with computers."},
+    {t:"Usability", d:"How easily users can achieve goals with a system."},
+    {t:"Accessibility", d:"Design usable by everyone, including people with disabilities."},
+    {t:"Usability testing", d:"Evaluating a design by watching real users do real tasks."},
+    {t:"Feedback", d:"System's visible response to a user action."},
+    {t:"Affordance", d:"An object's appearance suggests how it is used."},
+    {t:"Cybersecurity", d:"Protecting systems and data from digital attacks."},
+    {t:"Privacy", d:"User's control over their personal data."},
+    {t:"Digital ethics", d:"Moral principles for responsible technology use."}
+  ],
+  tip:"In long answers, connect every principle to a tiny everyday app example — it makes the answer feel alive."
+},
+{
+  num:2, title:"Computational Thinking & Algorithms", icon:"🧠", weight:18,
+  sub:"Data Structures · Stacks & Queues · BST · Binary Search · Traversals",
+  shorts:[
+    {q:"What is computational thinking?", a:"A problem-solving method: decompose the problem into smaller parts, recognize patterns, abstract away unimportant details, and then design an algorithm."},
+    {q:"Define a data structure.", a:"An organized way of storing data in memory so it can be accessed and updated efficiently — e.g., arrays, lists, stacks, queues and trees."},
+    {q:"What is an array?", a:"A fixed-size collection of elements of the same type stored in continuous memory and accessed by index, e.g., marks[0], marks[1], marks[2]…"},
+    {q:"Difference between an array and a list.", a:"Array: fixed size, one data type. List (like a Python list): dynamic size — it can grow and shrink — and may hold mixed data types."},
+    {q:"Define a stack with its operations.", a:"A LIFO (Last-In, First-Out) structure. <b>push</b> inserts on top, <b>pop</b> removes from the top, <b>peek</b> views the top. Uses: undo feature, browser back button, function-call stack."},
+    {q:"Define a queue with its operations.", a:"A FIFO (First-In, First-Out) structure. <b>enqueue</b> adds at the rear, <b>dequeue</b> removes from the front. Uses: printer queues, task scheduling, customer lines."},
+    {q:"What is a Binary Search Tree (BST)?", a:"A binary tree in which every node's left subtree contains smaller values and its right subtree contains larger values — making searching fast and ordered."},
+    {q:"What is binary search? What condition does it need?", a:"A search that repeatedly halves a sorted list by comparing the target with the middle element. It requires the data to be <b>sorted</b>, and runs in O(log n) time."},
+    {q:"Name and define the three tree traversals.", a:"<b>In-order</b> (Left–Node–Right): gives sorted order in a BST. <b>Pre-order</b> (Node–Left–Right): useful for copying a tree. <b>Post-order</b> (Left–Right–Node): useful for deleting or evaluating a tree."},
+    {q:"What three qualities make an algorithm good?", a:"<b>Correctness</b> (right output for valid input), <b>efficiency</b> (minimum time and memory), and <b>clarity</b> (easy to read, understand and maintain)."}
+  ],
+  longs:[
+    {q:"Explain stack operations with an example.", a:`<strong>Rule:</strong> LIFO — the last item pushed is the first popped.<br>
+    <strong>Trace:</strong> push(A) → [A]; push(B) → [A, B]; push(C) → [A, B, C] (C on top). pop() removes <strong>C</strong>. peek() shows the top without removing it.<br>
+    <strong>Example:</strong> the undo feature — typing “Hi” pushes it; typing “♡” pushes it; pressing undo pops “♡” first, because it was typed last.<br>
+    <strong>Applications:</strong> function-call stack, undo/redo, browser back button.`},
+    {q:"Explain queue operations with an example.", a:`<strong>Rule:</strong> FIFO — the first item in is the first item out.<br>
+    <strong>Trace:</strong> enqueue(A), enqueue(B), enqueue(C) → queue [A, B, C]; dequeue() returns <strong>A</strong> (the earliest arrival).<br>
+    <strong>Example:</strong> documents waiting for a printer — the first file sent prints first.<br>
+    <strong>Applications:</strong> printer queues, CPU task scheduling, call-center lines.`},
+    {q:"Build a BST from 50, 30, 70, 20, 40, 60, 80 and show all three traversals.", a:`<strong>Insertion rule:</strong> compare with the node — smaller goes left, larger goes right.<br>
+    <strong>Tree:</strong> 50 is the root; 30 and 70 are its children; 20 & 40 sit under 30; 60 & 80 sit under 70.<br>
+    <strong>In-order (LNR):</strong> 20 30 40 50 60 70 80 — notice it comes out perfectly sorted!<br>
+    <strong>Pre-order (NLR):</strong> 50 30 20 40 70 60 80.<br>
+    <strong>Post-order (LRN):</strong> 20 40 30 60 80 70 50.<br>
+    <strong>Exam tip:</strong> always draw the tree first — neat diagrams earn marks.`},
+    {q:"Trace binary search for 30 in [10, 20, 30, 40, 50].", a:`<strong>Step 1:</strong> low = 0, high = 4 → mid = (0+4)/2 = 2 → arr[2] = 30 → <strong>found at index 2</strong> in just one comparison.<br>
+    <strong>Why it is powerful:</strong> each step halves the range. For 1,000 sorted elements it needs ≤ 10 comparisons; for 1,000,000 elements only ≤ 20 (because log₂ 1,000,000 ≈ 20).<br>
+    <strong>Condition:</strong> the array <strong>must be sorted</strong>, otherwise halving gives wrong answers.`},
+    {q:"Compare linear search and binary search.", a:`<ul>
+    <li><strong>Sorted data?</strong> Linear: not required. Binary: required.</li>
+    <li><strong>Method:</strong> Linear checks items one by one. Binary compares with the middle element and halves the range.</li>
+    <li><strong>Time (worst case):</strong> Linear O(n). Binary O(log n).</li>
+    <li><strong>Example:</strong> in 1,000,000 items, linear may take 1,000,000 checks; binary takes at most 20.</li>
+    <li><strong>Best use:</strong> Linear for small/unsorted lists; binary for large sorted lists.</li></ul>`}
+  ],
+  mcqs:[
+    {q:"Which data structure follows LIFO?", o:["Queue","Stack","Array","Graph"], c:1, why:"Stack = Last In, First Out."},
+    {q:"Which data structure follows FIFO?", o:["Stack","Queue","Tree","BST"], c:1, why:"Queue = First In, First Out."},
+    {q:"Binary search requires the array to be:", o:["unsorted","sorted","of even length","filled with zeros"], c:1, why:"Halving logic only works on ordered data."},
+    {q:"In-order traversal of a BST returns values in:", o:["random order","descending order","ascending (sorted) order","insertion order"], c:2, why:"Left–Node–Right on a BST = sorted ascending."},
+    {q:"Worst-case comparisons for binary search on 1024 sorted items ≈", o:["1024","512","10","100"], c:2, why:"2¹⁰ = 1024 → about 10 halvings."},
+    {q:"Post-order traversal visits nodes in the order:", o:["Node–Left–Right","Left–Node–Right","Left–Right–Node","Right–Left–Node"], c:2, why:"Post-order = children first, node last."}
+  ],
+  terms:[
+    {t:"LIFO", d:"Last-In, First-Out — the rule of stacks."},
+    {t:"FIFO", d:"First-In, First-Out — the rule of queues."},
+    {t:"Push / Pop", d:"Insert / remove at the top of a stack."},
+    {t:"Enqueue / Dequeue", d:"Add at rear / remove from front of a queue."},
+    {t:"Root & Leaf", d:"Topmost node of a tree / node with no children."},
+    {t:"Traversal", d:"Visiting every node of a tree in a fixed order."},
+    {t:"BST", d:"Binary tree where left < root < right."},
+    {t:"Time complexity", d:"How running time grows with input size, e.g., O(log n)."},
+    {t:"Decomposition", d:"Breaking a big problem into smaller parts."},
+    {t:"Abstraction", d:"Ignoring unimportant details, keeping what matters."}
+  ],
+  tip:"For traversal questions, draw the tree first and label L, N, R on it — orderly working impresses examiners."
+},
+{
+  num:3, title:"Programming Fundamentals", icon:"🐍", weight:23,
+  sub:"OOP · Python · Lists & Dictionaries · Files · SQL · Normalization",
+  shorts:[
+    {q:"What is Object-Oriented Programming (OOP)?", a:"A style that organizes programs into classes and objects that bundle data and behaviour together. Its four pillars: <b>Encapsulation, Inheritance, Polymorphism, Abstraction</b>."},
+    {q:"Difference between a class and an object.", a:"Class: a blueprint/template (like “Student”). Object: a real instance created from it with actual values (like Ayesha with 95 marks)."},
+    {q:"What is functional programming?", a:"A style built on <b>pure functions</b> (same input → same output, no side effects) and immutability. Python supports it with <code>lambda</code>, <code>map()</code> and <code>filter()</code>."},
+    {q:"Python list vs dictionary.", a:"List: an ordered collection accessed by index — [10, 20, 30]. Dictionary: key–value pairs accessed by key — {\"name\": \"Ayesha\", \"marks\": 95}."},
+    {q:"Name the Python file-handling modes.", a:"<code>\"r\"</code> read, <code>\"w\"</code> write (overwrites the file), <code>\"a\"</code> append (adds at the end), <code>\"x\"</code> create new; add <code>b</code> for binary (<code>\"rb\"</code>, <code>\"wb\"</code>)."},
+    {q:"What is database connectivity?", a:"A program linking to a database through a connector so it can store and retrieve data. In Python: <code>connect()</code> → <code>cursor()</code> → <code>execute()</code> → <code>commit()</code> → <code>close()</code>."},
+    {q:"List the basic SQL operations (CRUD).", a:"CREATE (make a table), INSERT (add rows), SELECT (read), UPDATE (modify), DELETE (remove) — together they cover Create, Read, Update, Delete."},
+    {q:"Define primary key.", a:"A column that uniquely identifies every row of a table; it cannot repeat and cannot be NULL — e.g., student_id."},
+    {q:"Define foreign key.", a:"A column in one table that refers to the primary key of another table, creating a relationship and preventing invalid references."},
+    {q:"Debugging vs unit testing.", a:"Debugging: locating and fixing errors in code. Unit testing: automatically checking the smallest parts (functions) with known inputs and expected outputs — e.g., <code>assert add(2, 3) == 5</code>."}
+  ],
+  longs:[
+    {q:"Explain the four pillars of OOP with a Python example.", a:`<ul>
+    <li><strong>Encapsulation</strong> — data and methods are wrapped inside a class; internal details stay hidden.</li>
+    <li><strong>Inheritance</strong> — a child class reuses the parent's members (e.g., <code>class Admin(Student)</code>).</li>
+    <li><strong>Polymorphism</strong> — the same method name behaves differently for different classes (each class's own <code>show()</code>).</li>
+    <li><strong>Abstraction</strong> — only the essentials are exposed: you call <code>s.show()</code> without knowing the internals.</li></ul>
+    <pre class="code">class Student:
+    def __init__(self, name, marks):   # constructor
+        self.name = name               # data
+        self.marks = marks
+    def show(self):                    # behaviour
+        print(self.name, self.marks)
+
+s = Student("Ayesha", 95)              # object
+s.show()                               # Ayesha 95</pre>`},
+    {q:"Explain file handling in Python with a small program.", a:`<strong>Steps:</strong> open → process (read/write) → close.<br>
+    <pre class="code">f = open("diary.txt", "w")      # write mode (creates/overwrites)
+f.write("Tomorrow is my exam!")
+f.close()
+
+f = open("diary.txt", "r")      # read mode
+print(f.read())                 # Tomorrow is my exam!
+f.close()</pre>
+    <strong>Notes:</strong> <code>"w"</code> overwrites existing content; <code>"a"</code> adds at the end without erasing. <code>close()</code> saves changes and frees the resource — or use <code>with open(...)</code>, which closes automatically.`},
+    {q:"Explain database connectivity in Python (SQLite) step by step.", a:`<pre class="code">import sqlite3
+conn = sqlite3.connect("school.db")        # 1. connect to the database
+cur = conn.cursor()                        # 2. create a cursor
+cur.execute("CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY, name TEXT, marks INTEGER)")
+cur.execute("INSERT INTO students VALUES (1, 'Ayesha', 95)")
+conn.commit()                              # 3. save the changes
+cur.execute("SELECT * FROM students")
+print(cur.fetchall())                      # 4. read the results
+conn.close()                               # 5. close the connection</pre>
+    <strong>Explain each step in words</strong> — the five steps (connect → cursor → execute → commit → close) are the skeleton of every database answer.`},
+    {q:"What is normalization? Explain 1NF, 2NF and 3NF with an example.", a:`<strong>Normalization</strong> organizes tables to remove redundancy and inconsistency.<br>
+    <strong>1NF:</strong> every cell holds a single atomic value — no repeating groups (split “course1, course2” into separate rows).<br>
+    <strong>2NF:</strong> 1NF + no <em>partial dependency</em> — with a composite key, non-key columns must depend on the whole key, not part of it.<br>
+    <strong>3NF:</strong> 2NF + no <em>transitive dependency</em> — non-key columns must not depend on other non-key columns.<br>
+    <strong>Example:</strong> STUDENT(roll, name, course, instructor) → if course decides instructor, move it out:<br>
+    STUDENT(<strong>roll</strong>, name, course_id) + COURSE(<strong>course_id</strong>, instructor). Now names and instructors are stored once.`},
+    {q:"Write SQL operations for a table students(id, name, marks).", a:`<pre class="code">CREATE TABLE students (id INT PRIMARY KEY, name VARCHAR(40), marks INT);
+INSERT INTO students VALUES (1, 'Ayesha', 95);
+SELECT name FROM students WHERE marks > 80;
+UPDATE students SET marks = 97 WHERE id = 1;
+DELETE FROM students WHERE id = 2;</pre>
+    <strong>Say what each line does:</strong> create the table; insert a row; read names of students scoring above 80; change Ayesha's marks to 97; remove the row with id 2.`}
+  ],
+  mcqs:[
+    {q:"Which is NOT a pillar of OOP?", o:["Encapsulation","Inheritance","Compilation","Polymorphism"], c:2, why:"The pillars are encapsulation, inheritance, polymorphism and abstraction."},
+    {q:"In Python, {\"name\": \"Ayesha\"} creates a…", o:["list","tuple","dictionary","set"], c:2, why:"Curly braces with key–value pairs = dictionary."},
+    {q:"open(\"notes.txt\", \"a\") opens a file in…", o:["read mode","append mode","binary mode","delete mode"], c:1, why:"\"a\" appends at the end without erasing."},
+    {q:"Which key uniquely identifies each row of a table?", o:["Foreign key","Secondary key","Primary key","Attribute"], c:2, why:"Primary key = unique + not null."},
+    {q:"A table is in 2NF if it is in 1NF and has no…", o:["transitive dependency","partial dependency","foreign key","duplicate rows"], c:1, why:"2NF removes partial dependencies on part of a composite key."},
+    {q:"Which SQL command retrieves data?", o:["INSERT","UPDATE","SELECT","COMMIT"], c:2, why:"SELECT reads rows from a table."}
+  ],
+  terms:[
+    {t:"Encapsulation", d:"Bundling data + methods in a class; hiding internals."},
+    {t:"Inheritance", d:"A child class reusing a parent class's members."},
+    {t:"Polymorphism", d:"Same method name, different behaviour."},
+    {t:"Abstraction", d:"Showing only what is necessary."},
+    {t:"Constructor", d:"__init__ in Python — runs when an object is created."},
+    {t:"Pure function", d:"Same input → same output, no side effects."},
+    {t:"CRUD", d:"Create, Read, Update, Delete — core database operations."},
+    {t:"Primary key", d:"Unique, non-null identifier of each row."},
+    {t:"Foreign key", d:"Column referring to another table's primary key."},
+    {t:"Normalization", d:"Organizing tables (1NF → 2NF → 3NF) to cut redundancy."},
+    {t:"Unit test", d:"Checking one small function against expected output."}
+  ],
+  tip:"Practice writing the 5 SQLite steps and one small class example by hand — coding questions become easy marks when the skeleton is muscle memory."
+},
+{
+  num:4, title:"Data and Analysis", icon:"📊", weight:18,
+  sub:"Machine Learning · Evaluation · Confusion Matrix · Hypothesis Testing",
+  shorts:[
+    {q:"Rule-based algorithms vs machine learning?", a:"Rule-based: humans write explicit IF–THEN rules. Machine learning: the model learns patterns from data. Example: writing 100 spam rules by hand vs letting a model learn from thousands of labelled emails."},
+    {q:"What is feature engineering?", a:"Selecting, transforming or creating useful input variables (features) that help a model learn — e.g., extracting “message length” and “number of links” from emails for spam detection."},
+    {q:"What is a train–test split and why is it needed?", a:"Dividing the dataset (commonly 80/20 or 70/30): train the model on one part, then test it on unseen data. It shows whether the model truly generalizes instead of memorizing."},
+    {q:"What is a confusion matrix?", a:"A small 2×2 table comparing a classifier's predictions with reality using TP (true positive), TN (true negative), FP (false positive) and FN (false negative)."},
+    {q:"Define precision and recall.", a:"<b>Precision</b> = TP/(TP+FP): of everything predicted positive, how much was actually right. <b>Recall</b> = TP/(TP+FN): of everything actually positive, how much was found."},
+    {q:"What is data visualization?", a:"Presenting data as pictures — bar charts (comparing), line charts (trends over time), pie charts (parts of a whole), scatter plots (relationships), histograms (distributions) — so patterns become instantly visible."},
+    {q:"Null vs alternative hypothesis.", a:"<b>H₀ (null):</b> “there is no effect / no difference” — the default assumption. <b>H₁ (alternative):</b> “there IS an effect” — the claim we try to support with evidence."},
+    {q:"What is a p-value?", a:"The probability of seeing results at least as extreme as ours if H₀ were true. If p < significance level α (usually 0.05), we reject H₀ and call the result statistically significant."}
+  ],
+  longs:[
+    {q:"Explain the confusion matrix with an example and calculate precision and recall.", a:`<strong>Terms:</strong> TP = correctly predicted positive; TN = correctly predicted negative; FP = predicted positive but wrong; FN = predicted negative but wrong.<br>
+    <strong>Example:</strong> a spam filter tested on 100 emails → TP = 40, FP = 10, FN = 5, TN = 45.<br>
+    <strong>Precision</strong> = TP/(TP+FP) = 40/50 = 0.80 → 80% of flagged emails were truly spam.<br>
+    <strong>Recall</strong> = TP/(TP+FN) = 40/45 ≈ 0.889 → about 89% of real spam was caught.<br>
+    <strong>In words:</strong> precision cares about false alarms; recall cares about misses.`},
+    {q:"Describe the machine-learning workflow from data to decision.", a:`<ul>
+    <li><strong>1. Collect</strong> relevant data.</li>
+    <li><strong>2. Clean</strong> it — handle missing values and errors.</li>
+    <li><strong>3. Engineer features</strong> — create helpful input variables.</li>
+    <li><strong>4. Train–test split</strong> — e.g., 80% train / 20% test.</li>
+    <li><strong>5. Train</strong> the model on the training part.</li>
+    <li><strong>6. Evaluate</strong> on the test part — accuracy, precision, recall, confusion matrix.</li>
+    <li><strong>7. Improve & repeat</strong> — better features, more data, tuned settings.</li></ul>
+    <strong>Watch out for overfitting</strong> — when the model memorizes training data but fails on new data; the test set is what exposes this.`},
+    {q:"Explain the steps of hypothesis testing.", a:`<ul>
+    <li><strong>1. State H₀ and H₁</strong> (no effect vs there is an effect).</li>
+    <li><strong>2. Choose significance level α</strong> — usually 0.05.</li>
+    <li><strong>3. Collect sample data</strong> and compute a test statistic.</li>
+    <li><strong>4. Find the p-value</strong> — probability of such results if H₀ were true.</li>
+    <li><strong>5. Compare:</strong> p &lt; α → reject H₀; p ≥ α → fail to reject H₀.</li>
+    <li><strong>6. Conclude</strong> in plain words — e.g., “the improvement is statistically significant”.</li></ul>`},
+    {q:"Compare rule-based systems and machine learning — when is each better?", a:`<ul>
+    <li><strong>Rules</strong>: transparent, cheap, perfect for fixed logic — e.g., tax slabs, grading boundaries.</li>
+    <li><strong>ML</strong>: adapts to messy patterns — better when rules are impossible to write by hand, like face or speech recognition.</li>
+    <li><strong>Explainability:</strong> rules are easy to audit; ML can be a “black box”.</li>
+    <li><strong>Maintenance:</strong> rules need manual updates; ML retrains with new data.</li></ul>
+    <strong>Conclusion:</strong> use rules where logic is clear, ML where patterns are complex.`}
+  ],
+  mcqs:[
+    {q:"Precision equals…", o:["TP/(TP+FN)","TP/(TP+FP)","TN/(TN+FP)","(TP+TN)/Total"], c:1, why:"Precision = correct positives ÷ all predicted positives."},
+    {q:"Recall measures…", o:["how many predicted positives were correct","how many actual positives were found","overall accuracy","the p-value"], c:1, why:"Recall = TP/(TP+FN) — coverage of real positives."},
+    {q:"The main purpose of a train–test split is to…", o:["make training faster","check performance on unseen data","increase dataset size","remove outliers"], c:1, why:"The test set measures generalization."},
+    {q:"If p < 0.05 we usually…", o:["accept H₀","reject H₀","stop the experiment","double α"], c:1, why:"p below the significance level → reject the null hypothesis."},
+    {q:"Which chart is best for showing a trend over time?", o:["Pie chart","Line chart","Histogram","Scatter plot"], c:1, why:"Line charts are designed for time trends."},
+    {q:"Learning from labelled examples is called…", o:["unsupervised learning","supervised learning","reinforcement learning","rule-based programming"], c:1, why:"Labelled data + teacher signal = supervised learning."}
+  ],
+  terms:[
+    {t:"Model", d:"The learned pattern-maker built from data."},
+    {t:"Feature", d:"An input variable used for prediction."},
+    {t:"Label", d:"The correct answer a supervised model learns from."},
+    {t:"Overfitting", d:"Memorizing training data; failing on new data."},
+    {t:"TP / FP / FN / TN", d:"Correct positive / wrong positive / missed positive / correct negative."},
+    {t:"Precision", d:"TP/(TP+FP) — trustworthiness of positive predictions."},
+    {t:"Recall", d:"TP/(TP+FN) — coverage of actual positives."},
+    {t:"H₀ / H₁", d:"Null (no effect) vs alternative (there is an effect)."},
+    {t:"p-value", d:"Probability of the result assuming H₀ is true."},
+    {t:"α (significance level)", d:"Threshold, usually 0.05, for rejecting H₀."}
+  ],
+  tip:"The 2×2 matrix and both formulas are perfect flash-card material — write them from memory three times tonight."
+},
+{
+  num:5, title:"Applications of Computer Science", icon:"🚀", weight:10,
+  sub:"IoT · Cloud Computing · Blockchain · Deep Learning · Tech in Pakistan",
+  shorts:[
+    {q:"Define IoT with examples.", a:"Internet of Things: physical objects fitted with sensors and software that connect over the internet and share data — smart watches, fitness bands, smart bulbs, vehicle trackers, smart traffic lights."},
+    {q:"What is cloud computing? Name its service models.", a:"Delivering computing resources (storage, servers, software) over the internet on demand, pay-as-you-go. Models: <b>IaaS</b> (raw infrastructure), <b>PaaS</b> (platform for building apps), <b>SaaS</b> (ready software like Gmail or Google Docs)."},
+    {q:"What is blockchain?", a:"A distributed digital ledger where records are grouped into blocks linked by cryptographic hashes; copies live on many computers, so records are tamper-resistant (immutable) and no single owner controls the data."},
+    {q:"What is deep learning?", a:"A subset of machine learning that uses many-layered (deep) neural networks to learn complex patterns from large data — powering image recognition, speech assistants and translation."},
+    {q:"What is a neural network?", a:"A computing model inspired by the brain: an input layer, hidden layers and an output layer of “neurons”. Each connection carries a weight; the network learns by adjusting weights to reduce its errors."},
+    {q:"How is blockchain different from a normal database?", a:"Normal database: central, editable by its admin. Blockchain: distributed across many nodes, append-only (past blocks are practically unchangeable), secured with hashes and consensus."},
+    {q:"Give examples of emerging technologies used in Pakistan.", a:"Mobile wallets (Easypaisa, JazzCash), biometric verification at NADRA and ATMs, telemedicine (Sehat Kahani), ride-hailing apps (Careem, Bykea), e-government portals (FBR e-filing), precision-agriculture sensors and smart traffic projects."}
+  ],
+  longs:[
+    {q:"Explain the architecture of IoT using a smart-home example.", a:`<strong>Layer 1 — Sensors/devices:</strong> temperature and motion sensors gather data.<br>
+    <strong>Layer 2 — Connectivity:</strong> data travels via Wi-Fi/Bluetooth to the internet.<br>
+    <strong>Layer 3 — Data processing:</strong> the cloud (or a local hub) decides — “room is hot → turn on the AC”.<br>
+    <strong>Layer 4 — User interface:</strong> the phone app shows the status and accepts commands.<br>
+    <strong>Benefits:</strong> automation, energy efficiency, remote monitoring.<br>
+    <strong>Challenges:</strong> device security, privacy of collected data, internet dependence.`},
+    {q:"Explain cloud computing, its models, benefits and risks.", a:`<strong>Models:</strong> IaaS (rent servers/storage), PaaS (rent a development platform), SaaS (use finished software online).<br>
+    <strong>Benefits:</strong> no upfront hardware cost; scales instantly (a site can handle exam-day traffic spikes); accessible from anywhere; automatic updates.<br>
+    <strong>Risks:</strong> needs a stable internet connection; data-privacy concerns; possible downtime or vendor lock-in.<br>
+    <strong>Everyday examples:</strong> Google Drive (storage), Google Docs (SaaS), online exam systems.`},
+    {q:"Explain how blockchain works and where it is used.", a:`<strong>Flow:</strong> a transaction is requested → broadcast to the network → verified by nodes → packed into a block with a hash → appended to the chain, linked to the previous block.<br>
+    <strong>Why it is tamper-evident:</strong> changing one block changes its hash and breaks every later block, so tampering is obvious.<br>
+    <strong>Uses:</strong> cryptocurrencies, land-record systems, supply-chain tracking, verifiable certificates.`},
+    {q:"Explain the structure of a neural network and how it learns.", a:`<strong>Structure:</strong> input layer (features, e.g., pixel values) → hidden layers (extract patterns) → output layer (prediction, e.g., “the digit is 7”).<br>
+    <strong>Learning:</strong> make a prediction → measure the error → slightly adjust the weights to reduce that error → repeat over many examples (training).<br>
+    <strong>Deep learning</strong> simply means many hidden layers, which lets the network learn very complex patterns — faces, voices, languages.`}
+  ],
+  mcqs:[
+    {q:"IoT devices mainly communicate through…", o:["letters","the internet","fax","cables only"], c:1, why:"IoT = Internet of Things."},
+    {q:"Using Google Docs online is an example of…", o:["IaaS","PaaS","SaaS","none of these"], c:2, why:"Ready-made software over the internet = SaaS."},
+    {q:"Blockchain stores its ledger…", o:["on one central server","across a distributed network of nodes","only in RAM","on paper"], c:1, why:"Distribution is what makes it trustless."},
+    {q:"Deep learning is a subset of…", o:["databases","machine learning","networking","operating systems"], c:1, why:"Deep learning = ML with deep neural networks."},
+    {q:"In a neural network, learning happens by adjusting…", o:["screens","weights","keyboards","pixels"], c:1, why:"Weights are tuned to reduce prediction error."},
+    {q:"Which technology links blocks of records using hashes?", o:["Cloud computing","Blockchain","Phishing","SaaS"], c:1, why:"Each block carries the hash of the previous one."}
+  ],
+  terms:[
+    {t:"IoT", d:"Internet-connected physical devices with sensors."},
+    {t:"Sensor", d:"A device that measures the physical world."},
+    {t:"Cloud computing", d:"Computing services delivered over the internet."},
+    {t:"IaaS / PaaS / SaaS", d:"Infrastructure / Platform / Software as a Service."},
+    {t:"Block & hash", d:"A batch of records + its unique digital fingerprint."},
+    {t:"Distributed ledger", d:"A database shared and synced across many nodes."},
+    {t:"Neuron & weight", d:"Basic unit of a neural net; the strength of a connection."},
+    {t:"Training data", d:"Examples a model learns from."},
+    {t:"Deep learning", d:"ML using many-layered neural networks."}
+  ],
+  tip:"For “applications in Pakistan”, name real examples (Easypaisa, Sehat Kahani, NADRA) — specific examples make answers stand out."
+},
+{
+  num:6, title:"Impacts of Computing", icon:"🛡️", weight:10,
+  sub:"Cyber Threats · 2FA · Biometrics · Cryptography · Digital Ethics",
+  shorts:[
+    {q:"What is phishing?", a:"A fake email, SMS or website pretending to be a trusted party (a bank, an exam board) to trick users into revealing passwords or card details."},
+    {q:"What is ransomware?", a:"Malware that encrypts the victim's files and demands payment (a ransom) to unlock them — usually spread through malicious attachments and links."},
+    {q:"What is spyware?", a:"Malware that secretly spies on a user — recording keystrokes, browsing history and personal data — and sends it to attackers."},
+    {q:"How does a computer virus spread?", a:"It attaches itself to files or programs and runs when the infected file is opened, spreading through USB drives, email attachments and downloads."},
+    {q:"What is a DDoS attack?", a:"Distributed Denial of Service: many compromised machines flood a server with traffic at the same time, so genuine users cannot reach the site or service."},
+    {q:"What is two-factor authentication (2FA)?", a:"Login requires two different proofs: something you <b>know</b> (password) plus something you <b>have</b> (OTP on your phone) or something you <b>are</b> (fingerprint). A stolen password alone is then not enough."},
+    {q:"What is biometric verification?", a:"Identifying people by unique body features — fingerprint, face, iris, voice. Used in NADRA records, phone unlocking and banking apps."},
+    {q:"What is cryptography? What is a Caesar cipher?", a:"Cryptography is the science of secret writing that protects information. The Caesar cipher shifts each letter by a fixed number k: with k = 3, HELLO → KHOOR."},
+    {q:"What is identity theft?", a:"Stealing someone's personal information (CNIC number, card details, OTPs) to impersonate them and commit fraud."},
+    {q:"What are digital ethics and accessibility?", a:"Digital ethics: honest, respectful online behaviour — no plagiarism, no fake news, no harassment. Accessibility: designing technology everyone can use, including people with disabilities."}
+  ],
+  longs:[
+    {q:"Compare the major cyber threats and give prevention tips.", a:`<ul>
+    <li><strong>Virus</strong> — attaches to files; spreads when opened.</li>
+    <li><strong>Spyware</strong> — secretly watches activity.</li>
+    <li><strong>Ransomware</strong> — locks files and demands money.</li>
+    <li><strong>Phishing</strong> — fake trusted messages that steal credentials.</li>
+    <li><strong>DDoS</strong> — floods a server so real users are locked out.</li></ul>
+    <strong>Prevention:</strong> keep the OS and antivirus updated; use strong unique passwords + 2FA; take regular backups (defeats ransomware); never share OTPs; don't click suspicious links or attachments.`},
+    {q:"Explain the Caesar cipher with encryption and decryption.", a:`<strong>Encryption:</strong> C = (P + k) mod 26 &nbsp;·&nbsp; <strong>Decryption:</strong> P = (C − k) mod 26, where P is the plain letter's position and k is the shift.<br>
+    <strong>Example (k = 3):</strong> ATTACK → DWWDFN (A→D, T→W, T→W, A→D, C→F, K→N). Decrypting DWWDFN with k = 3 returns ATTACK.<br>
+    <strong>Weakness:</strong> only 25 possible shifts, so an attacker can try them all (brute force) in seconds. Modern cryptography uses enormous keys instead.`},
+    {q:"Explain how 2FA and biometric verification strengthen security.", a:`<strong>2FA:</strong> combines two different proof types — e.g., password (knowledge) + OTP (possession). Even if the password leaks, the attacker still cannot log in without the code.<br>
+    <strong>Biometrics:</strong> fingerprint/face login is convenient, cannot be forgotten, and is hard to duplicate.<br>
+    <strong>Cautions:</strong> biometric data must be stored securely — a leaked fingerprint can't be “changed” like a password — and every account should keep a backup login method.`},
+    {q:"Discuss privacy, identity theft and responsible digital behaviour.", a:`<strong>How data leaks:</strong> oversharing on social media, fake forms, weak passwords, using public Wi-Fi for sensitive logins.<br>
+    <strong>Safety habits:</strong> tighten privacy settings, share minimally, check URLs before logging in, never share OTPs or CNIC scans casually.<br>
+    <strong>Responsible behaviour:</strong> respect others' data and work, cite sources, and report — not reshare — fake or harmful content.`}
+  ],
+  mcqs:[
+    {q:"An email pretending to be your bank and asking for your password is…", o:["spyware","phishing","DDoS","ransomware"], c:1, why:"Fake trusted messages = phishing."},
+    {q:"Malware that encrypts files and demands money is…", o:["a virus","a worm","ransomware","adware"], c:2, why:"Ransom = ransomware."},
+    {q:"Logging in with password + OTP is called…", o:["biometrics","two-factor authentication","encryption","hashing"], c:1, why:"Two different proof types = 2FA."},
+    {q:"Caesar cipher with shift 3 turns \"CAT\" into…", o:["FDW","DBU","XQD","CAAT"], c:0, why:"C→F, A→D, T→W."},
+    {q:"A DDoS attack aims to…", o:["steal passwords","make a service unavailable","encrypt files","mine coins"], c:1, why:"Denial of Service = shutting access down."},
+    {q:"Unlocking a phone with a fingerprint is…", o:["phishing","biometric verification","DDoS","steganography"], c:1, why:"Body-feature identity check = biometrics."}
+  ],
+  terms:[
+    {t:"Malware", d:"Any malicious software — viruses, spyware, ransomware…"},
+    {t:"Phishing", d:"Fake trusted messages that steal credentials."},
+    {t:"Ransomware", d:"Encrypts files and demands payment."},
+    {t:"Spyware", d:"Secretly monitors user activity."},
+    {t:"DDoS", d:"Flooding a server with traffic from many machines."},
+    {t:"2FA", d:"Two different proofs to log in."},
+    {t:"OTP", d:"One-time password sent for verification."},
+    {t:"Plain vs cipher text", d:"Readable message vs its encrypted form."},
+    {t:"Identity theft", d:"Impersonating someone using stolen personal data."},
+    {t:"Digital footprint", d:"The trail of data you leave online."}
+  ],
+  tip:"Learn a one-line definition of all five threats plus one prevention tip each — that's a quick, reliable scoring area."
+},
+{
+  num:7, title:"Digital Literacy", icon:"🔍", weight:7,
+  sub:"Smart Search · Boolean Operators · Research · Communication Tools",
+  shorts:[
+    {q:"What are Boolean operators?", a:"Words that control search logic: <b>AND</b> returns pages containing both terms (narrows), <b>OR</b> returns pages with either term (broadens), <b>NOT</b> excludes a term (filters)."},
+    {q:"Give a search example of each Boolean operator.", a:"<code>python AND tutorial</code> → pages with both words; <code>jobs OR internships</code> → pages with either; <code>jaguar NOT car</code> → the animal, not the vehicle."},
+    {q:"List advanced search techniques.", a:"Quotation marks <code>\"exact phrase\"</code>; <code>site:</code> to search one website (e.g., <code>site:fbi.edu.pk</code>); <code>filetype:pdf</code> for documents; a minus sign <code>-word</code> to exclude; <code>intitle:</code> to search titles only."},
+    {q:"What are the steps of digital research?", a:"Define the question → choose keywords → search → evaluate sources → take notes and cite → organize and present findings."},
+    {q:"How do you evaluate an online source?", a:"Ask five questions: <b>C</b>urrency (is it recent?), <b>R</b>elevance (does it match my need?), <b>A</b>uthority (is the author/organization trustworthy?), <b>A</b>ccuracy (is it verifiable with evidence?), <b>P</b>urpose (informing or selling?)."},
+    {q:"Difference between primary and secondary sources.", a:"Primary: first-hand original material — your own survey, an interview, original data. Secondary: someone's analysis or summary of primary material — a news article, a textbook."},
+    {q:"Name common digital communication tools with one use each.", a:"Email (formal messages), video conferencing — Zoom/Meet (online classes and meetings), instant messaging — WhatsApp (quick updates), collaborative documents — Google Docs (group assignments), forums/LMS (course discussions)."}
+  ],
+  longs:[
+    {q:"Explain Boolean operators with examples and expected results.", a:`<strong>AND</strong> — fewer, more precise results (both terms must appear).<br>
+    <strong>OR</strong> — more results (either term matches; great for synonyms: <code>college OR university</code>).<br>
+    <strong>NOT</strong> — removes noise (<code>apple NOT fruit</code> for tech results).<br>
+    <strong>Scenario:</strong> hunting FBISE past papers: <code>FBISE AND \"computer science\" AND filetype:pdf</code> is far sharper than a broad search for “computer science papers”.<br>
+    <strong>Strategy:</strong> start broad with OR, then narrow with AND and NOT.`},
+    {q:"Plan a mini digital research project (example: “Impact of social media on students”).", a:`<ul>
+    <li><strong>Question:</strong> does social media affect students' academic performance?</li>
+    <li><strong>Keywords:</strong> “social media”, “students”, “academic performance”.</li>
+    <li><strong>Search smartly:</strong> combine keywords with operators; try <code>filetype:pdf</code> for studies.</li>
+    <li><strong>Evaluate sources</strong> with the five questions (currency, relevance, authority, accuracy, purpose).</li>
+    <li><strong>Take notes + record references</strong> as you read.</li>
+    <li><strong>Present</strong> as slides or a report with charts and a reference list.</li></ul>
+    <strong>Remember:</strong> copying without credit is plagiarism — paraphrase and cite.`},
+    {q:"Compare digital communication tools and write good netiquette rules.", a:`<strong>Comparison:</strong>
+    <ul><li><strong>Email</strong> — formal, permanent, good for official matters.</li>
+    <li><strong>Instant messaging</strong> — fast, casual, quick updates.</li>
+    <li><strong>Video conferencing</strong> — rich, face-to-face, best for meetings/classes.</li>
+    <li><strong>Collaborative documents</strong> — many people edit one file together in real time.</li></ul>
+    <strong>Netiquette:</strong> clear subject lines; short, polite messages; mute yourself in calls; respect others' time and privacy; never type in ALL CAPS (it reads as shouting).`}
+  ],
+  mcqs:[
+    {q:"Which operator gives the FEWEST, most precise results?", o:["OR","AND","NOT","XOR"], c:1, why:"AND demands both terms → fewer hits."},
+    {q:"Using \"OR\" between two words…", o:["narrows the search","broadens the search","deletes results","sorts by date"], c:1, why:"Either word matching counts → more results."},
+    {q:"site:fbi.edu.pk in a search…", o:["excludes that site","restricts results to that site","translates the site","downloads the site"], c:1, why:"site: limits results to one domain."},
+    {q:"Your own survey of classmates is a…", o:["secondary source","primary source","tertiary source","Boolean operator"], c:1, why:"First-hand, original data = primary."},
+    {q:"Copying online text into an assignment without credit is…", o:["paraphrasing","plagiarism","indexing","bookmarking"], c:1, why:"Using others' work without credit = plagiarism."}
+  ],
+  terms:[
+    {t:"Boolean operator", d:"AND / OR / NOT — logic words for searching."},
+    {t:"Keyword", d:"The key term(s) you search with."},
+    {t:"Exact-phrase search", d:"Quotation marks lock the word order."},
+    {t:"Source evaluation", d:"Checking currency, relevance, authority, accuracy, purpose."},
+    {t:"Primary source", d:"First-hand, original material."},
+    {t:"Secondary source", d:"Someone's analysis of primary material."},
+    {t:"Citation", d:"Giving credit to the source you used."},
+    {t:"Plagiarism", d:"Presenting others' work as your own."},
+    {t:"Netiquette", d:"Polite, respectful behaviour online."}
+  ],
+  tip:"Practise writing one smart search string with quotes + site: + filetype: — it's an easy scoring area in the exam."
+},
+{
+  num:8, title:"Entrepreneurship in the Digital Age", icon:"🌱", weight:10,
+  sub:"MVP · Prototype vs MVP · Riskiest Assumption · Beachhead Market",
+  shorts:[
+    {q:"What is entrepreneurship?", a:"Creating and running a new business by taking calculated risks to deliver value and earn profit. Digital entrepreneurship does it with apps, e-commerce and online services."},
+    {q:"Define Minimum Viable Product (MVP).", a:"The simplest working version of a product that has just the core feature, released to real users to test the idea and collect feedback with the least time, money and effort."},
+    {q:"Difference between an MVP and a prototype.", a:"Prototype: an early model to test design/feasibility, usually shown internally. MVP: a functional product given to real users to test demand and the business model. A prototype answers “can we build it / does it feel right?”; an MVP answers “will people actually use and pay for it?”"},
+    {q:"What is the riskiest assumption?", a:"The belief that, if it turns out false, the whole business fails — e.g., “students will pay for a notes-sharing app”. Entrepreneurs identify and test it first, cheaply, before building everything else."},
+    {q:"What is a beachhead market?", a:"A small, specific, well-defined first market segment a startup focuses on to win completely — before expanding to bigger markets. Example: launching a notes app only for HSSC-II Computer Science students first."},
+    {q:"How do you test/validate an MVP?", a:"State the hypothesis → build the smallest MVP → release it to the target segment → measure real behaviour (sign-ups, usage, willingness to pay) → learn: <b>pivot</b> (change direction) or <b>persevere</b> (continue)."},
+    {q:"Why do startups fail without validation?", a:"They spend months building full products for imagined needs. MVP testing replaces guesses with evidence from real users, so effort goes only into what people actually want."}
+  ],
+  longs:[
+    {q:"Design an MVP for a “campus notes-sharing app” and describe its testing.", a:`<strong>Core value:</strong> students share and find notes fast.<br>
+    <strong>MVP feature set:</strong> sign in → upload one PDF → search and download others. Nothing else — no chat, no ratings yet.<br>
+    <strong>Testing:</strong> give it to 20 classmates for two weeks → measure uploads, downloads and return usage → ask “would you pay Rs 100/month?” → decide to pivot or persevere.<br>
+    <strong>Lesson:</strong> real behaviour (what people do) matters more than polite opinions (what people say).`},
+    {q:"Explain the beachhead market and why startups choose one.", a:`<strong>Definition:</strong> the small, specific first segment a startup targets to dominate before expanding.<br>
+    <strong>Criteria:</strong> customers are reachable (you can actually contact them); they feel the problem strongly; they can pay; the market is big enough to sustain the business; competition there is weak.<br>
+    <strong>Example:</strong> a notes app starts with one college's CS students → wins them completely → expands to all HSSC students → then university students.<br>
+    <strong>Benefit:</strong> sharp focus, cheap marketing and an honest feedback loop.`},
+    {q:"Explain how the riskiest assumption is identified and tested.", a:`<strong>1. List assumptions:</strong> users want it / will pay for it / we can reach them / we can build it.<br>
+    <strong>2. Rank them:</strong> which one, if false, kills the business? That is the riskiest.<br>
+    <strong>3. Test it cheaply first:</strong> a landing page counting sign-ups, interviews, pre-orders, or a “fake door” button that measures interest.<br>
+    <strong>4. Interpret the evidence:</strong> strong interest → build more; silence → pivot.<br>
+    This order — test the assumption that can kill you — is the heart of lean entrepreneurship.`}
+  ],
+  mcqs:[
+    {q:"MVP stands for…", o:["Most Valuable Product","Minimum Viable Product","Maximum Value Plan","Main Variable Point"], c:1, why:"Minimum Viable Product."},
+    {q:"An MVP is mainly built to…", o:["look impressive","test the core idea with real users","replace the final product","win awards"], c:1, why:"Its whole purpose is validated learning."},
+    {q:"A prototype is usually…", o:["released to the whole market","an internal early model to test the design","a legal document","a paid advertisement"], c:1, why:"Prototypes test feasibility before release."},
+    {q:"A beachhead market is…", o:["the biggest possible market","a small focused first segment","a failed market","a type of malware"], c:1, why:"Win small first, then expand."},
+    {q:"Which assumption should a startup test FIRST?", o:["the cheapest one","the riskiest one","the easiest one","none of them"], c:1, why:"Test the assumption that could sink the business."}
+  ],
+  terms:[
+    {t:"Entrepreneurship", d:"Building a business by taking calculated risks."},
+    {t:"MVP", d:"Smallest working product released to validate the idea."},
+    {t:"Prototype", d:"Early internal model to test design/feasibility."},
+    {t:"Pivot", d:"Changing direction based on what you learned."},
+    {t:"Persevere", d:"Continuing the plan because evidence supports it."},
+    {t:"Validation", d:"Confirming demand with real users' behaviour."},
+    {t:"Riskiest assumption", d:"The belief that, if false, kills the business."},
+    {t:"Beachhead market", d:"Small first segment to dominate before expanding."},
+    {t:"Value proposition", d:"The promise of value a product offers."}
+  ],
+  tip:"Remember the crisp pair: prototype = “can we build it?”, MVP = “should we build it?” — one-liners like this score beautifully."
+}
+];
+
+/* ═══════════════════════════ DATA: QUIZ (15) ═══════════════════════════ */
+const QUIZ = [
+ {q:"HCI stands for:", o:["Human–Computer Interaction","High–Class Interface","Hyper Computer Internet","Human Code Integration"], c:0, why:"HCI = Human–Computer Interaction — Chapter 1's heart."},
+ {q:"Which data structure follows LIFO?", o:["Queue","Stack","Array","Tree"], c:1, why:"Stack — last in, first out (undo, function calls)."},
+ {q:"Binary search can only be applied when the array is…", o:["unsorted","sorted","empty","of even size"], c:1, why:"The halving logic needs ordered data."},
+ {q:"In-order traversal of a BST prints values in…", o:["random order","descending order","ascending (sorted) order","reverse insertion order"], c:2, why:"Left–Node–Right on a BST = sorted ascending."},
+ {q:"Which is NOT a pillar of OOP?", o:["Encapsulation","Inheritance","Compilation","Polymorphism"], c:2, why:"The pillars: encapsulation, inheritance, polymorphism, abstraction."},
+ {q:"In Python, {\"name\": \"Ayesha\"} creates a…", o:["list","tuple","dictionary","set"], c:2, why:"Key–value pairs inside curly braces = dictionary."},
+ {q:"A table is in 2NF when it is in 1NF and has no…", o:["primary key","partial dependency","foreign key","rows"], c:1, why:"2NF removes partial dependencies on part of a composite key."},
+ {q:"Which key uniquely identifies each record in a table?", o:["Foreign key","Secondary key","Primary key","Composite attribute"], c:2, why:"Primary key — unique and never NULL."},
+ {q:"Precision is calculated as…", o:["TP/(TP+FN)","TP/(TP+FP)","TN/(TN+FP)","(TP+TN)/Total"], c:1, why:"Correct positives ÷ all predicted positives."},
+ {q:"If the p-value < 0.05, we usually…", o:["accept H₀","reject H₀","ignore the result","increase α"], c:1, why:"Below the significance level → reject the null hypothesis."},
+ {q:"Using Gmail or Google Docs online is an example of…", o:["IaaS","PaaS","SaaS","on-premises software"], c:2, why:"Ready software delivered over the internet = SaaS."},
+ {q:"Blockchain stores its records…", o:["in one central server","across a distributed network of nodes","only in RAM","in plain text files"], c:1, why:"Distribution + hashes make it tamper-evident."},
+ {q:"Which attack floods a server with traffic from thousands of machines?", o:["Phishing","DDoS","Spyware","Caesar cipher"], c:1, why:"Distributed Denial of Service."},
+ {q:"Caesar cipher with shift 3 turns \"CAT\" into…", o:["FDW","DBU","XQD","CAAT"], c:0, why:"C→F, A→D, T→W — shift each letter forward 3."},
+ {q:"An MVP is…", o:["the final polished product","the simplest working version released to test the idea with real users","a business plan document","an advertisement"], c:1, why:"Minimum Viable Product — build small, learn fast."}
+];
+
+/* ═══════════════════════════ DATA: FLIP CARDS ═══════════════════════════ */
+const FLIPS = [
+ {e:"📚", t:"Stack", d:"<b>LIFO.</b> Push/pop at the top. Uses: undo, browser back, function calls."},
+ {e:"🚶‍♀️", t:"Queue", d:"<b>FIFO.</b> Enqueue at rear, dequeue at front. Uses: printers, task scheduling."},
+ {e:"🔍", t:"Binary search", d:"Sorted data only. Halve the range each step. O(log n) — 1,000,000 items → ≤ 20 checks."},
+ {e:"🌳", t:"BST", d:"left &lt; root &lt; right. In-order traversal gives sorted output."},
+ {e:"🎁", t:"Encapsulation", d:"Data + methods bundled in a class; internals hidden."},
+ {e:"👪", t:"Inheritance", d:"A child class reuses the parent class's members."},
+ {e:"🔑", t:"Primary key", d:"Unique, never NULL — identifies each row."},
+ {e:"🔗", t:"Foreign key", d:"Refers to another table's primary key; builds relationships."},
+ {e:"1️⃣", t:"1NF", d:"Atomic values only — no repeating groups in a cell."},
+ {e:"2️⃣", t:"2NF", d:"1NF + no partial dependency on part of a composite key."},
+ {e:"3️⃣", t:"3NF", d:"2NF + no transitive dependency between non-key columns."},
+ {e:"🎯", t:"Precision", d:"TP/(TP+FP) — of predicted positives, how many were right."},
+ {e:"🥅", t:"Recall", d:"TP/(TP+FN) — of actual positives, how many were caught."},
+ {e:"📈", t:"p-value", d:"Probability of the result if H₀ were true. p &lt; 0.05 → reject H₀."},
+ {e:"🏠", t:"IoT", d:"Internet-connected devices with sensors sharing data."},
+ {e:"☁️", t:"SaaS", d:"Ready software over the internet — Gmail, Google Docs."},
+ {e:"🎣", t:"Phishing", d:"Fake trusted messages that steal credentials."},
+ {e:"🔒", t:"Ransomware", d:"Encrypts your files and demands money to unlock."},
+ {e:"📲", t:"2FA", d:"Password + OTP/biometric — two different proofs to log in."},
+ {e:"🌱", t:"MVP", d:"Smallest working product released to validate the idea with real users."},
+ {e:"🏖️", t:"Beachhead market", d:"Small, focused first segment to win before expanding."},
+ {e:"🗝️", t:"Caesar cipher", d:"Shift each letter by k. k=3: HELLO → KHOOR."}
+];
+
+/* ═══════════════════════════ HELPERS ═══════════════════════════ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+/* ═══════════════════════════ LOADER ═══════════════════════════ */
+window.addEventListener('load', () => setTimeout(() => $('#loader').classList.add('done'), 1700));
+setTimeout(() => $('#loader').classList.add('done'), 3800); // safety net
+
+/* ═══════════════════════════ FLOATING DECOR ═══════════════════════════ */
+(function spawnFloaters(){
+  const box = $('#floaters');
+  const glyphs = ['🌸','♡','✨','⭐','🦋','❀','🌷','✦','💗','·'];
+  const count = window.innerWidth < 640 ? 12 : 20;
+  for(let i=0;i<count;i++){
+    const f = document.createElement('span');
+    f.className = 'floater';
+    const size = 12 + Math.random()*22;
+    const dur = 14 + Math.random()*14;
+    const delay = -Math.random()*dur;
+    const swayDur = (2.4 + Math.random()*2.4).toFixed(2);
+    f.style.left = (Math.random()*96) + 'vw';
+    f.style.fontSize = size + 'px';
+    f.style.animationDuration = dur + 's';
+    f.style.animationDelay = delay + 's';
+    const inner = document.createElement('i');
+    inner.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    inner.style.animationDuration = swayDur + 's';
+    f.appendChild(inner);
+    box.appendChild(f);
+  }
+})();
+
+/* ═══════════════════════════ REVEAL ON SCROLL ═══════════════════════════ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+  });
+},{threshold:.12});
+function observeReveals(){ $$('.reveal:not(.in)').forEach(el => io.observe(el)); }
+observeReveals();
+
+/* ═══════════════════════════ SCROLL PROGRESS + TO TOP ═══════════════════════════ */
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  $('#progressBar').style.width = (max > 0 ? (st/max)*100 : 0) + '%';
+  $('#toTop').classList.toggle('show', st > 650);
+},{passive:true});
+ $('#toTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+/* ═══════════════════════════ HERO BUTTON ═══════════════════════════ */
+ $('#openSurprise').addEventListener('click', () => {
+  $('#message').scrollIntoView({behavior:'smooth'});
+  burst(window.innerWidth/2, window.innerHeight/2, 8);
+});
+
+/* ═══════════════════════════ CLICK SPARKLES ═══════════════════════════ */
+document.addEventListener('click', e => {
+  const s = document.createElement('i');
+  s.className = 'click-spark';
+  s.textContent = Math.random() < .5 ? '✨' : '♡';
+  s.style.left = e.clientX + 'px';
+  s.style.top = e.clientY + 'px';
+  s.style.fontSize = (12 + Math.random()*10) + 'px';
+  s.style.setProperty('--dx', (Math.random()*40 - 20) + 'px');
+  document.body.appendChild(s);
+  s.addEventListener('animationend', () => s.remove());
+});
+
+function burst(x, y, n=10){
+  const glyphs = ['💗','🌸','✨','♡','🌷'];
+  for(let i=0;i<n;i++){
+    const b = document.createElement('i');
+    b.className = 'burst';
+    b.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    b.style.fontSize = (14 + Math.random()*14) + 'px';
+    b.style.setProperty('--tx', (Math.random()*160 - 80) + 'px');
+    b.style.setProperty('--ty', (-60 - Math.random()*110) + 'px');
+    document.body.appendChild(b);
+    b.addEventListener('animationend', () => b.remove());
+  }
+}
+
+/* ═══════════════════════════ RENDER CHAPTERS ═══════════════════════════ */
+(function renderChapters(){
+  const mount = $('#chapters');
+  mount.innerHTML = CHAPTERS.map(ch => {
+    const letters = ['A','B','C','D'];
+    const shorts = ch.shorts.map(s => `
+      <div class="sq"><p class="q">Q. ${s.q}</p><p class="a">${s.a}</p></div>`).join('');
+    const longs = ch.longs.map(l => `
+      <div class="lq"><p class="q">Long Q. ${l.q}</p><div class="a">${l.a}</div></div>`).join('');
+    const mcqs = ch.mcqs.map((m,i) => `
+      <div class="mcq">
+        <p class="mcq-q">${i+1}. ${m.q}</p>
+        <ul class="mcq-opts">${m.o.map((o,j)=>`
+          <li class="${j===m.c?'correct':''}"><span>${letters[j]})</span>${o}${j===m.c?' <b class="tick">✓</b>':''}</li>`).join('')}
+        </ul>
+        <p class="mcq-why">💡 ${m.why}</p>
+      </div>`).join('');
+    const terms = `<div class="terms-grid">${ch.terms.map(t => `
+      <div class="term"><b>${t.t}</b><span>${t.d}</span></div>`).join('')}</div>`;
+    return `
+    <article class="chapter-card glass reveal" id="ch${ch.num}">
+      <button class="chapter-head" aria-expanded="false">
+        <span class="ch-num">${ch.num}</span>
+        <div><h3>${ch.title}</h3><p class="ch-sub">${ch.sub}</p></div>
+        <div class="ch-meta">
+          <span class="weight">≈ ${ch.weight}% of paper</span>
+          <span class="chev">▾</span>
+        </div>
+      </button>
+      <div class="chapter-body"><div><div class="body-pad">
+        <div class="tabs">
+          <button class="tab active" data-tab="shorts">Shorts ♡</button>
+          <button class="tab" data-tab="longs">Longs ♡</button>
+          <button class="tab" data-tab="mcqs">MCQs</button>
+          <button class="tab" data-tab="terms">Key Terms</button>
+        </div>
+        <div class="tab-panel active" data-panel="shorts">${shorts}</div>
+        <div class="tab-panel" data-panel="longs">${longs}</div>
+        <div class="tab-panel" data-panel="mcqs"><p class="mcq-hint">correct answers are marked ✓</p>${mcqs}</div>
+        <div class="tab-panel" data-panel="terms">${terms}</div>
+        <div class="ch-tip">🌷 <b>Little tip:</b> ${ch.tip}</div>
+      </div></div></div>
+    </article>`;
+  }).join('');
+  observeReveals();
+
+  mount.addEventListener('click', e => {
+    const tab = e.target.closest('.tab');
+    if(tab){
+      const card = tab.closest('.chapter-card');
+      card.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === tab));
+      card.querySelectorAll('.tab-panel').forEach(p =>
+        p.classList.toggle('active', p.dataset.panel === tab.dataset.tab));
+      return;
+    }
+    const head = e.target.closest('.chapter-head');
+    if(head){
+      const card = head.closest('.chapter-card');
+      const open = card.classList.toggle('open');
+      head.setAttribute('aria-expanded', open);
+    }
+  });
+})();
+
+/* ═══════════════════════════ QUIZ ═══════════════════════════ */
+(function quizModule(){
+  let qi = 0, score = 0, answered = false;
+  const letters = ['A','B','C','D'];
+  const run = $('#qRun'), start = $('#qStart'), final = $('#qFinal');
+
+  $('#qStartBtn').addEventListener('click', () => {
+    start.style.display = 'none';
+    run.style.display = 'block';
+    qi = 0; score = 0;
+    $('#qScore').textContent = 'Score: 0 ♡';
+    render();
+  });
+
+  function render(){
+    answered = false;
+    const q = QUIZ[qi];
+    $('#qCount').textContent = `Question ${qi+1} of ${QUIZ.length}`;
+    $('#qFill').style.width = (qi / QUIZ.length) * 100 + '%';
+    $('#qText').textContent = q.q;
+    $('#qWhy').classList.remove('show');
+    $('#qNext').classList.remove('show');
+    $('#qOpts').innerHTML = q.o.map((o,i) =>
+      `<button class="q-opt" data-i="${i}"><span>${letters[i]})</span> ${o}</button>`).join('');
+  }
+
+  $('#qOpts').addEventListener('click', e => {
+    const btn = e.target.closest('.q-opt');
+    if(!btn || answered) return;
+    answered = true;
+    const chosen = +btn.dataset.i;
+    const q = QUIZ[qi];
+    $$('#qOpts .q-opt').forEach(b => {
+      b.disabled = true;
+      const i = +b.dataset.i;
+      if(i === q.c) b.classList.add('right');
+      if(i === chosen && chosen !== q.c) b.classList.add('wrong');
+    });
+    if(chosen === q.c){
+      score++;
+      $('#qScore').textContent = `Score: ${score} ♡`;
+      const sc = $('#qScore');
+      sc.classList.remove('pop'); void sc.offsetWidth; sc.classList.add('pop');
+      burst(window.innerWidth/2, window.innerHeight*0.45, 5);
+    }
+    $('#qWhy').textContent = '💡 ' + q.why;
+    $('#qWhy').classList.add('show');
+    $('#qNext').textContent = qi === QUIZ.length - 1 ? 'See My Result ♡' : 'Next ♡';
+    $('#qNext').classList.add('show');
+  });
+
+  $('#qNext').addEventListener('click', () => {
+    qi++;
+    if(qi < QUIZ.length){ render(); }
+    else finish();
+  });
+
+  function finish(){
+    run.style.display = 'none';
+    $('#qFill').style.width = '100%';
+    const pct = Math.round((score / QUIZ.length) * 100);
+    let emoji, title, msg;
+    if(score >= 13){
+      emoji = '🌟'; title = 'MashaAllah, absolute superstar!';
+      msg = 'Your brain is glittering tonight. Read one chapter card lightly, make dua, and sleep early — tomorrow\'s paper is lucky to have you.';
+    } else if(score >= 9){
+      emoji = '🌷'; title = 'Beautifully done!';
+      msg = 'You know far more than you give yourself credit for. Skim the chapter cards that felt tricky, then close the books with a smile.';
+    } else if(score >= 6){
+      emoji = '🌸'; title = 'A lovely start!';
+      msg = 'Every question you missed here is a mark saved for tomorrow. Revisit those chapter cards gently — you still have plenty of time and plenty of brainpower.';
+    } else {
+      emoji = '♡'; title = 'No pouting, please!';
+      msg = 'This quiz was just a gentle warm-up, nothing more. Re-read the revision cards with a cup of chai, try again, and watch your score bloom.';
+    }
+    final.innerHTML = `
+      <span class="big">${emoji}</span>
+      <h3>${title}</h3>
+      <p class="score-line">You scored ${score} / ${QUIZ.length} (${pct}%)</p>
+      <p>${msg}</p>
+      <div class="row">
+        <button class="btn ghost" id="qRetry">Try Again ♡</button>
+        <button class="btn" id="qRevise">Review Chapters ♡</button>
+      </div>`;
+    final.classList.add('show');
+    burst(window.innerWidth/2, window.innerHeight*0.5, 12);
+    $('#qRetry').addEventListener('click', () => {
+      final.classList.remove('show');
+      start.style.display = 'block';
+    });
+    $('#qRevise').addEventListener('click', () =>
+      $('#revision').scrollIntoView({behavior:'smooth'}));
+  }
+})();
+
+/* ═══════════════════════════ FLIP CARDS ═══════════════════════════ */
+(function flipModule(){
+  const mount = $('#flipMount');
+  function render(list){
+    mount.innerHTML = list.map(f => `
+      <div class="flip" tabindex="0" role="button" aria-label="Flip card: ${f.t}">
+        <div class="flip-inner">
+          <div class="face front"><span class="em">${f.e}</span><b>${f.t}</b><small>tap to flip ♡</small></div>
+          <div class="face back"><b>${f.t}</b><span>${f.d}</span></div>
+        </div>
+      </div>`).join('');
+  }
+  render(FLIPS);
+  mount.addEventListener('click', e => {
+    const card = e.target.closest('.flip');
+    if(card) card.classList.toggle('flipped');
+  });
+  mount.addEventListener('keydown', e => {
+    if((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('flip')){
+      e.preventDefault();
+      e.target.classList.toggle('flipped');
+    }
+  });
+  $('#shuffleBtn').addEventListener('click', () => {
+    const shuffled = [...FLIPS].sort(() => Math.random() - .5);
+    render(shuffled);
+  });
+})();
+
+/* ═══════════════════════════ ENVELOPE ═══════════════════════════ */
+(function envelopeModule(){
+  const env = $('#envelope'), hint = $('#envHint'), letter = $('#luckyLetter');
+  let opened = false;
+
+  function open(){
+    if(opened) return;
+    opened = true;
+    const r = env.getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + r.height*0.45, 12);
+    env.classList.add('is-open');
+    hint.classList.add('hide');
+    setTimeout(() => {
+      letter.classList.add('show');
+      env.classList.add('dim');
+    }, 1050);
+  }
+  function reset(){
+    opened = false;
+    env.classList.remove('is-open','dim');
+    letter.classList.remove('show');
+    hint.classList.remove('hide');
+  }
+  env.addEventListener('click', open);
+  env.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); }
+  });
+  $('#sealAgain').addEventListener('click', reset);
+})();
+
+/* ═══════════════════════════ FORMSPREE FORM ═══════════════════════════ */
+(function formModule(){
+  const form = $('#messageForm');
+  const btn = $('#sendBtn');
+  const err = $('#formError');
+  const overlay = $('#successOverlay');
+  let sending = false;
+  const originalLabel = 'Send Your Little Message 💗';
+
+  // fill the success overlay with drifting hearts
+  const heartBox = $('#successHearts');
+  for(let i=0;i<10;i++){
+    const h = document.createElement('span');
+    h.textContent = ['💗','🌸','✨','♡'][i % 4];
+    h.style.left = (5 + Math.random()*90) + '%';
+    h.style.fontSize = (12 + Math.random()*14) + 'px';
+    h.style.animationDuration = (7 + Math.random()*6) + 's';
+    h.style.animationDelay = (-Math.random()*8) + 's';
+    heartBox.appendChild(h);
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if(sending) return;
+    sending = true;
+    btn.disabled = true;
+    btn.textContent = 'Sending with love…';
+    err.classList.remove('show');
+    try{
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      // genuine success only — the server confirmed it
+      form.reset();
+      overlay.classList.add('show');
+    } catch(ex){
+      // keep every typed word safe; show honest error
+      err.classList.add('show');
+    } finally {
+      sending = false;
+      btn.disabled = false;
+      btn.textContent = originalLabel;
+    }
+  });
+
+  $('#successClose').addEventListener('click', () => overlay.classList.remove('show'));
+  overlay.addEventListener('click', e => { if(e.target === overlay) overlay.classList.remove('show'); });
+})();
+
+/* ═══════════════════════════ SOFT MUSIC (Web Audio, OFF by default) ═══════════════════════════ */
+(function musicModule(){
+  const btn = $('#musicBtn');
+  const tip = document.querySelector('.music-tip');
+  let ctx = null, master = null, on = false, timer = null, step = 0, nextTime = 0;
+
+  // A tiny original music-box lullaby — 24 gentle steps, each 0.45s
+  const BEAT = 0.45;
+  const MELODY = [
+    440, 554.37, 659.25, 880, 739.99, 659.25,
+    554.37, 493.88, 440, 659.25, 554.37, 493.88,
+    440, 0, 392, 440, 523.25, 659.25,
+    587.33, 523.25, 493.88, 440, 392, 0
+  ];
+  const BASS = { 0: 220, 6: 185, 12: 220, 18: 164.81 }; // soft low notes
+
+  function note(freq, t, dur, vol){
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+
+  function schedule(){
+    while(nextTime < ctx.currentTime + 0.8){
+      const f = MELODY[step % MELODY.length];
+      if(f > 0) note(f, nextTime, 1.9, 0.16);
+      const b = BASS[step % MELODY.length];
+      if(b) note(b, nextTime, 2.6, 0.07);
+      nextTime += BEAT;
+      step++;
+    }
+  }
+
+  function start(){
+    if(!ctx){
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain();
+      master.gain.value = 0.55;
+      master.connect(ctx.destination);
+    }
+    ctx.resume();
+    step = 0;
+    nextTime = ctx.currentTime + 0.1;
+    schedule();
+    timer = setInterval(schedule, 250);
+  }
+  function stop(){
+    clearInterval(timer);
+    timer = null;
+    if(master) master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.3);
+    setTimeout(() => { if(master && !on) master.gain.value = 0.55; }, 1200);
+  }
+
+  btn.addEventListener('click', () => {
+    on = !on;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on);
+    tip.textContent = on ? 'soft music ♡ playing' : 'soft music ♡ off';
+    if(on) start(); else stop();
+  });
+})();
+</script>
+</body>
+</html>
